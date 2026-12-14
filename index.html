@@ -7,6 +7,14 @@
   <meta name="theme-color" content="#1e3a8a">
   <meta name="color-scheme" content="light">
   <title>Turni negozio</title>
+  <!-- App installabile: manifest (nome, icone, colori) e icone per iPhone e browser -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="48x48" href="icone/favicon-48.png">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Turni negozio">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="css/stile.css">
   <!-- type="module": il browser carica gli altri file con import. -->
   <script type="module" src="js/app.js"></script>
@@ -26,6 +34,9 @@
 
   <!-- Finestra che sale dal basso (menu, scelta orario, conferme) -->
   <dialog id="finestra" class="finestra"></dialog>
+
+  <!-- "È pronta una nuova versione — Aggiorna" (vedi js/ui/pwa.js) -->
+  <div id="aggiornamento" class="messaggio aggiornamento" role="status" hidden></div>
 
   <!-- Messaggio temporaneo, es. "Turno eliminato  [Annulla]" -->
   <div id="messaggio" class="messaggio" role="status" aria-live="polite" hidden></div>

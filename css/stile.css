@@ -445,3 +445,9 @@ input.campo { padding: 0 12px; }
 .promemoria-pulsanti { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
 .ultimo-backup { font-weight: 700; }
 .ultimo-backup.mai { color: var(--rosso); }
+
+/* ------------------------------------------------------------ Fase 6: installazione e aggiornamenti */
+/* La barra dell'aggiornamento sta sopra il messaggio temporaneo, così non si coprono. */
+.messaggio.aggiornamento { background: var(--blu); bottom: calc(var(--barra-altezza) + 76px); }
+.passi { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.stato-ok { color: #15803d; font-weight: 700; }

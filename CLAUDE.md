@@ -56,7 +56,11 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
 ## Struttura
 ```
 index.html                 pagina dell'app (contenitori vuoti riempiti da js/app.js)
+manifest.webmanifest       nome, icone e colori dell'app installata
+sw.js                      service worker: cache offline (FILE_APP) e aggiornamenti
+icone/                     icone PNG generate da strumenti/crea-icone.js
 css/stile.css              stile mobile-first (pulsanti ≥ 48px, safe-area dell'iPhone)
+js/versione.js             VERSIONE_APP (uguale a VERSIONE in sw.js)
 js/app.js                  avvio e smistamento tra le pagine (#/, #/prepara, #/impostazioni/…)
 js/config/vincoli.js       parametri dei vincoli e pesi delle preferenze
 js/modello/schema.js       forma dei dati, costruttori, etichette, colori
@@ -90,6 +94,8 @@ js/ui/formato.js           testi di orari e turni (PURO, testato)
 js/ui/vista.js             disegno: intestazione, giorno, settimana, riepilogo, benvenuto
 js/ui/finestre.js          finestre dal basso (<dialog>), scelta orario, messaggi, attesa
 js/ui/elementi.js          crea(tag, attributi, ...figli): mai innerHTML
+js/ui/pwa.js               registra sw.js, barra «Aggiorna», installazione (Android)
+js/ui/impostazioni-installa.js  istruzioni Android/iPhone, protezione dei dati
 js/ui/impostazioni-backup.js  backup (condividi/scarica), ripristino, cancella tutto
 js/condivisione/backup.js  file di backup: nome, lettura+migrazione, riassunto, promemoria (PURO)
 js/condivisione/tabella-turni.js  dati della tabella per l'immagine (PURO, senza esigenze private)
@@ -98,13 +104,17 @@ js/condivisione/condividi.js  Web Share API con file, altrimenti download
 prove/storage.html         pagina di prova del salvataggio (sviluppo)
 strumenti/server.js        server di sviluppo senza dipendenze
 strumenti/prova-motore.js  genera una settimana dei dati di esempio e la stampa
+strumenti/crea-icone.js    genera le icone PNG senza librerie
+strumenti/nuova-versione.js aumenta la versione in js/versione.js e sw.js
 test/                      test Node (*.test.js); test/aiuti.js = negozi su misura
-docs/                      guide (fasi 6–7)
+docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore)
 ```
 
 ## Comandi utili
 - `npm test` — esegue tutti i test (`node --test`).
 - `npm run prova-motore [AAAA-MM-GG]` — genera una settimana di esempio e la stampa a tabella.
+- `npm run nuova-versione [-- minore|maggiore]` — da fare prima di ogni pubblicazione.
+- `npm run crea-icone` — rigenera le icone in icone/.
 - `npm run avvia` — server di sviluppo su http://localhost:8080 (stampa anche
   l'indirizzo per il telefono sulla stessa Wi-Fi). Via HTTP sul telefono non
   funzionano service worker e condivisione: per quelli si usa GitHub Pages.
@@ -115,7 +125,7 @@ docs/                      guide (fasi 6–7)
 3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) + prima pubblicazione su GitHub Pages
 4. ✅ Impostazioni, procedura guidata settimanale e avvisi
 5. ✅ Immagine per WhatsApp, backup/ripristino, promemoria backup
-6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
+6. ✅ PWA completa (manifest, icone, service worker) + docs/PUBBLICAZIONE.md
 7. Guida per la responsabile
 
 ## Note sul motore
@@ -156,6 +166,13 @@ docs/                      guide (fasi 6–7)
 - Promemoria backup dopo 7 giorni (`GIORNI_PROMEMORIA_BACKUP`); "Più tardi" vale fino alla riapertura.
 - Nei test nel browser: non usare un modulo importato prima di ricaricare la pagina (le sue Promise
   di IndexedDB non si risolvono più).
+
+## Note sulla PWA
+- Service worker: cache-first con `cache: 'reload'` all'installazione; niente skipWaiting automatico:
+  la barra «Aggiorna» manda `{tipo:'aggiorna'}` e la pagina si ricarica su `controllerchange`.
+- Attivo solo su HTTPS; in locale con `?sw=1`. Ogni file nuovo va in FILE_APP (test/pwa.test.js).
+- Ogni pubblicazione: `npm run nuova-versione` (altrimenti i telefoni non si aggiornano).
+- iPhone: l'app installata ha storage separato da Safari → spostare i dati con backup/ripristino.
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

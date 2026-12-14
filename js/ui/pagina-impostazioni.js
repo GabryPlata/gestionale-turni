@@ -18,6 +18,9 @@ import { stato, cronologia, annulla, aggiornaRecord, salvaRecord } from './stato
 import { vai, indietro, tornaA } from './router.js';
 import { intestazioneSezione, aggiornaNegozio } from './impostazioni-comuni.js';
 import { paginaBackup } from './impostazioni-backup.js';
+import { paginaInstalla } from './impostazioni-installa.js';
+import { eInstallata } from './pwa.js';
+import { VERSIONE_APP } from '../versione.js';
 import { giorniDallUltimoBackup } from '../condivisione/backup.js';
 import { paginaDipendenti, paginaDipendente } from './impostazioni-dipendenti.js';
 import {
@@ -36,6 +39,7 @@ export function paginaImpostazioni([sezione, id] = []) {
     'turni-scomodi': paginaTurniScomodi,
     regole: paginaRegole,
     backup: paginaBackup,
+    installa: paginaInstalla,
   };
   const pagina = (pagine[sezione] ?? paginaMenu)();
   return {
@@ -67,6 +71,7 @@ function paginaMenu() {
     ['turni-scomodi', '⚖️', 'Turni scomodi', descriviScomodi(n.turniScomodi)],
     ['regole', '⏱️', 'Riposi e pause', `${c.riposoMinimoTraTurniOre} ore tra due turni, pausa oltre ${formattaOre(c.pausa.oltreOre * 60)} ore`],
     ['backup', '💾', 'Backup dei dati', descriviUltimoBackup(stato.meta?.ultimoBackup)],
+    ['installa', '📲', 'Installa l\'app', eInstallata() ? 'Installata su questo telefono' : 'Icona sulla schermata Home'],
   ];
 
   return {
@@ -86,6 +91,7 @@ function paginaMenu() {
         crea('span', { class: 'scelta-testo' }, titolo),
         crea('span', { class: 'scelta-sottotesto' }, dettaglio)),
       crea('span', { class: 'avviso-freccia', 'aria-hidden': 'true' }, '›')))),
+      crea('p', { class: 'nota centrata' }, `Turni negozio · versione ${VERSIONE_APP}`),
     ],
   };
 }

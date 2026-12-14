@@ -17,4 +17,7 @@ npm test         # esegue i test
 npm run avvia    # server locale su http://localhost:8080
 ```
 
+App online: https://gabryplata.github.io/gestionale-turni/ —
+per pubblicare un aggiornamento vedi [docs/PUBBLICAZIONE.md](docs/PUBBLICAZIONE.md).
+
 I dati di esempio sono inventati.

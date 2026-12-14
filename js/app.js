@@ -20,6 +20,7 @@ import { percorso, vai, registraVisita } from './ui/router.js';
 import { paginaTurni } from './ui/pagina-turni.js';
 import { paginaProcedura } from './ui/pagina-procedura.js';
 import { paginaImpostazioni } from './ui/pagina-impostazioni.js';
+import { avviaPwa, quandoCambiaInstallazione } from './ui/pwa.js';
 
 // ---------------------------------------------------------------- Disegno
 
@@ -109,6 +110,8 @@ function seguiAltezzaBarra() {
 
 async function avvia() {
   seguiAltezzaBarra();
+  avviaPwa(); // service worker (offline e aggiornamenti) e installazione
+  quandoCambiaInstallazione(() => disegna());
   registraVisita();
   try {
     await aggiornaDatiSalvati(storage); // migrazioni, se i dati sono di una versione vecchia

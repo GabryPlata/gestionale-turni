@@ -7,6 +7,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "avvia": "node strumenti/server.js",
-    "prova-motore": "node strumenti/prova-motore.js"
+    "prova-motore": "node strumenti/prova-motore.js",
+    "crea-icone": "node strumenti/crea-icone.js",
+    "nuova-versione": "node strumenti/nuova-versione.js"
   }
 }
