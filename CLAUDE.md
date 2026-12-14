@@ -18,6 +18,10 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
   dati reali o email personali. I dati veri stanno solo sul telefono.
 - Git: l'identità (nome + email noreply di GitHub) è configurata **in locale** nel
   repository. Non modificare la configurazione globale (appartiene a un altro contesto).
+- Credenziali per il push, sempre **in locale**: `credential.helper` svuotato (niente
+  Portachiavi, che ha l'altro account) + `!gh auth git-credential` + `credential.username GabryPlata`.
+  `gh` ha due account; quello di questo progetto è GabryPlata.
+- Pubblicare un aggiornamento = `git push` su `main`: GitHub Pages ricostruisce il sito in ~1 minuto.
 
 ## Vincoli tecnici (decisi, non cambiarli senza chiedere)
 - HTML/CSS/JS puro con ES modules, **nessun framework, nessuna build, nessuna CDN**.
@@ -96,7 +100,7 @@ docs/                      guide (fasi 6–7)
 ## Stato delle fasi
 1. ✅ Struttura, Git, modello dati, storage, dati di esempio
 2. ✅ Motore di generazione + test per ogni vincolo
-3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) — pubblicazione su GitHub Pages da fare
+3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) + prima pubblicazione su GitHub Pages
 4. Procedura guidata settimanale e avvisi
 5. Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
