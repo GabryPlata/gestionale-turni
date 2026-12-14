@@ -51,7 +51,9 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
 
 ## Struttura
 ```
-index.html                 pagina dell'app (per ora provvisoria)
+index.html                 pagina dell'app (contenitori vuoti riempiti da js/app.js)
+css/stile.css              stile mobile-first (pulsanti ≥ 48px, safe-area dell'iPhone)
+js/app.js                  controller: stato, azioni, salvataggio automatico, Annulla
 js/config/vincoli.js       parametri dei vincoli e pesi delle preferenze
 js/modello/schema.js       forma dei dati, costruttori, etichette, colori
 js/modello/tempo.js        utilità su orari e settimane (puro)
@@ -67,7 +69,15 @@ js/motore/avvisi.js        avvisi in italiano (mezz'ore consecutive raggruppate)
 js/motore/greedy.js        base = settimana precedente, poi aggiunte greedy
 js/motore/ricerca-locale.js simulated annealing + rifinitura finale
 js/motore/casuale.js       generatore casuale con seme (risultati ripetibili)
-js/ui/                     (fase 3) interfaccia
+js/motore/lavoratore.js    Web Worker che esegue genera()
+js/ui/dati.js              lettura/salvataggio per l'interfaccia + input del motore
+js/ui/motore-in-background.js  genera() nel worker (piano B: nella pagina)
+js/ui/modifiche.js         modifiche manuali ai turni (PURO, testato)
+js/ui/cronologia.js        pila per Annulla (PURO, testato)
+js/ui/formato.js           testi di orari e turni (PURO, testato)
+js/ui/vista.js             disegno: intestazione, giorno, settimana, riepilogo, benvenuto
+js/ui/finestre.js          finestre dal basso (<dialog>), scelta orario, messaggi, attesa
+js/ui/elementi.js          crea(tag, attributi, ...figli): mai innerHTML
 js/condivisione/           (fase 5) immagine WhatsApp e backup
 prove/storage.html         pagina di prova del salvataggio (sviluppo)
 strumenti/server.js        server di sviluppo senza dipendenze
@@ -86,7 +96,7 @@ docs/                      guide (fasi 6–7)
 ## Stato delle fasi
 1. ✅ Struttura, Git, modello dati, storage, dati di esempio
 2. ✅ Motore di generazione + test per ogni vincolo
-3. Interfaccia (settimana/giorno, modifica, blocco, Annulla) + **prima pubblicazione su GitHub Pages**
+3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) — pubblicazione su GitHub Pages da fare
 4. Procedura guidata settimanale e avvisi
 5. Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
@@ -103,6 +113,13 @@ docs/                      guide (fasi 6–7)
 - Taratura (25.000 iterazioni, T0 = 1500): ~0,4 s sul Mac, previsto 1–2 s sul telefono →
   nell'interfaccia far girare il motore in un Web Worker con messaggio di attesa.
 - I turni bloccati non vengono mai toccati; quelli violanti restano e generano avvisi.
+
+## Note sull'interfaccia
+- Ad ogni modifica: registra in cronologia → salva → `verifica()` → ridisegna tutto (DOM piccolo).
+- Un turno aggiunto/modificato a mano diventa **bloccato** (Rigenera non lo tocca); si sblocca dal menu.
+- Cambia persona: se l'altra lavora già quel giorno, i due turni si scambiano.
+- A settimana vuota gli avvisi non si mostrano (sarebbero solo "manca 1 persona" ovunque).
+- Le Impostazioni non esistono ancora (fase 4): a dati vuoti c'è "Prova con dati di esempio".
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

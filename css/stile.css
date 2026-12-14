@@ -1,0 +1,295 @@
+/*
+ * STILE DELL'APP — pensato prima di tutto per il telefono:
+ * testo grande, pulsanti alti almeno 48px (comodi da toccare),
+ * colori con buon contrasto.
+ */
+
+/* ------------------------------------------------------------ Variabili */
+:root {
+  --blu: #1e3a8a;
+  --blu-chiaro: #dbeafe;
+  --principale: #1d4ed8;
+  --sfondo: #f4f4f5;
+  --carta: #ffffff;
+  --testo: #18181b;
+  --testo-tenue: #52525b;
+  --bordo: #d4d4d8;
+  --rosso: #b91c1c;
+  --rosso-chiaro: #fee2e2;
+  --raggio: 14px;
+  --barra-altezza: 76px;
+  /* Spazi della "tacca" e della barra di sistema dell'iPhone */
+  --sicuro-basso: env(safe-area-inset-bottom, 0px);
+  --sicuro-alto: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--testo);
+  background: var(--sfondo);
+  /* spazio in fondo per la barra fissa dei pulsanti */
+  padding-bottom: calc(var(--barra-altezza) + var(--sicuro-basso) + 16px);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: default; opacity: 0.45; }
+
+h1, h2, p { margin: 0; }
+
+/* ------------------------------------------------------------ Testata */
+.testata {
+  /* Non fissa: su un telefono piccolo ruberebbe troppo spazio ai turni */
+  background: var(--blu);
+  color: #fff;
+  padding: calc(var(--sicuro-alto) + 8px) 12px 10px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+}
+#intestazione { max-width: 640px; margin: 0 auto; }
+.testata h1 { font-size: 16px; font-weight: 600; opacity: 0.85; text-align: center; }
+
+.navigazione { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.freccia {
+  flex: 0 0 52px; height: 52px;
+  border: 0; border-radius: 12px;
+  background: rgb(255 255 255 / 0.15);
+  color: #fff; font-size: 34px; line-height: 1;
+}
+.titolo-settimana {
+  flex: 1; min-height: 52px;
+  border: 0; background: transparent; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.titolo-settimana .date { font-size: 19px; font-weight: 700; }
+.titolo-settimana .sotto { font-size: 14px; opacity: 0.8; }
+
+.interruttore {
+  display: flex; margin-top: 10px;
+  background: rgb(255 255 255 / 0.15); border-radius: 12px; padding: 3px;
+}
+.interruttore button {
+  flex: 1; min-height: 44px; border: 0; border-radius: 10px;
+  background: transparent; color: #fff; font-size: 16px;
+}
+.interruttore button.attivo { background: #fff; color: var(--blu); font-weight: 700; }
+
+/* Striscia dei 7 giorni */
+.striscia-giorni { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; }
+.giorno-chip {
+  position: relative;
+  min-height: 56px; border: 0; border-radius: 12px;
+  background: rgb(255 255 255 / 0.12); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 4px 0;
+}
+.giorno-chip .chip-nome { font-size: 13px; }
+.giorno-chip .chip-numero { font-size: 20px; font-weight: 700; }
+.giorno-chip.oggi { box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.6); }
+.giorno-chip.scelto { background: #fff; color: var(--blu); }
+.giorno-chip.chiuso .chip-numero { text-decoration: line-through; opacity: 0.6; }
+.chip-avviso {
+  position: absolute; top: 4px; right: 4px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #f87171; box-shadow: 0 0 0 2px var(--blu);
+}
+
+/* ------------------------------------------------------------ Contenuto */
+main { padding: 12px; max-width: 640px; margin: 0 auto; }
+.caricamento { text-align: center; padding: 40px 0; color: var(--testo-tenue); }
+
+section { margin-bottom: 20px; }
+section h2 { font-size: 20px; margin: 18px 0 10px; }
+
+.giorno-testa h2 { margin-top: 4px; margin-bottom: 2px; }
+.giorno-orari { color: var(--testo-tenue); margin-bottom: 12px; }
+.giorno-orari.speciale { color: #9a3412; font-weight: 600; }
+.vuoto { color: var(--testo-tenue); padding: 12px 0; }
+.nota { color: var(--testo-tenue); font-size: 15px; margin-top: 10px; }
+
+/* Card dei turni: colore della persona, testo bianco */
+.cards { display: flex; flex-direction: column; gap: 10px; }
+.card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; text-align: left;
+  border: 0; border-radius: var(--raggio);
+  padding: 14px 16px;
+  color: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.12);
+}
+.card:active { transform: scale(0.98); }
+.card-riga { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 8px; }
+.card-nome { font-size: 21px; font-weight: 700; }
+.card-blocco { font-size: 14px; background: rgb(0 0 0 / 0.25); padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.card-orario { font-size: 19px; font-weight: 600; }
+.card-dettagli { font-size: 15px; opacity: 0.92; }
+
+/* Avvisi */
+.avvisi { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.avviso {
+  background: var(--rosso-chiaro); color: var(--rosso);
+  border-radius: 10px; padding: 10px 12px; font-size: 16px; font-weight: 600;
+}
+.avviso::before { content: "⚠️ "; }
+
+/* Ore della settimana */
+.ore { list-style: none; margin: 0; padding: 0; background: var(--carta); border-radius: var(--raggio); }
+.ore-riga {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 8px;
+  padding: 10px 14px; border-bottom: 1px solid #eee;
+}
+.ore-riga:last-child { border-bottom: 0; }
+.ore-nome { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.ore-valore { color: var(--testo-tenue); }
+.ore-riga.oltre .ore-valore { color: var(--rosso); font-weight: 700; }
+.barra { grid-column: 1 / -1; height: 6px; background: #e4e4e7; border-radius: 99px; overflow: hidden; }
+.barra span { display: block; height: 100%; border-radius: 99px; }
+
+.pallino { display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; border-radius: 50%; }
+
+/* Tabella della settimana */
+.tabella-scorre { overflow-x: auto; background: var(--carta); border-radius: var(--raggio); padding: 6px; }
+.tabella { border-collapse: separate; border-spacing: 3px; width: 100%; table-layout: fixed; }
+.tabella th, .tabella td { padding: 0; text-align: center; font-size: 13px; }
+.tabella .col-nome {
+  width: 74px; text-align: left; font-size: 14px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tabella tbody .col-nome .pallino { width: 10px; height: 10px; margin-right: 4px; }
+.testa-giorno { width: 100%; min-height: 40px; border: 0; background: transparent; font-size: 13px; padding: 2px 0; }
+.tabella th.con-avvisi .testa-giorno { color: var(--rosso); font-weight: 800; }
+.tabella th.chiuso .testa-giorno { text-decoration: line-through; color: var(--testo-tenue); }
+.tabella td.chiuso .cella:not(.piena) { background: #e4e4e7; }
+.cella {
+  position: relative;
+  width: 100%; min-height: 48px; border: 0; border-radius: 8px;
+  background: #f4f4f5; color: var(--testo-tenue);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 12px; line-height: 1.15; padding: 2px 0;
+}
+.cella.piena { color: #fff; font-weight: 700; }
+.cella-blocco { position: absolute; top: -4px; right: -3px; font-size: 10px; }
+
+/* Benvenuto */
+.benvenuto { background: var(--carta); border-radius: var(--raggio); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+/* ------------------------------------------------------------ Pulsanti */
+.pulsante {
+  min-height: 54px; padding: 0 20px;
+  border-radius: var(--raggio); border: 0;
+  font-size: 18px; font-weight: 700;
+}
+.pulsante.principale { background: var(--principale); color: #fff; }
+.pulsante.secondario { background: var(--carta); color: var(--principale); border: 2px solid var(--blu-chiaro); }
+.pulsante.pericolo { background: var(--rosso); color: #fff; }
+.pulsante.largo { width: 100%; }
+.aggiungi { margin-top: 12px; border-style: dashed; border-color: #93c5fd; }
+
+/* Barra fissa in basso */
+.barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px;
+  padding: 10px 12px calc(10px + var(--sicuro-basso));
+  background: rgb(255 255 255 / 0.96);
+  border-top: 1px solid var(--bordo);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.barra[hidden] { display: none; }
+
+/* ------------------------------------------------------------ Finestra dal basso */
+.finestra {
+  width: 100%; max-width: 560px;
+  margin: auto auto 0; /* attaccata in fondo allo schermo */
+  padding: 0; border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--carta); color: var(--testo);
+  max-height: 88vh;
+}
+.finestra::backdrop { background: rgb(0 0 0 / 0.45); }
+.finestra-contenuto {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 20px 16px calc(16px + var(--sicuro-basso));
+  max-height: 88vh; overflow-y: auto;
+}
+.finestra-titolo { font-size: 21px; }
+.finestra-sottotitolo { color: var(--testo-tenue); }
+
+.elenco-scelte { display: flex; flex-direction: column; gap: 8px; }
+.scelta {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; min-height: 58px; padding: 10px 14px;
+  text-align: left;
+  border: 2px solid #e4e4e7; border-radius: var(--raggio);
+  background: var(--carta);
+}
+.scelta:active { background: var(--blu-chiaro); }
+.scelta.attuale { border-color: var(--principale); }
+.scelta.pericolo { color: var(--rosso); border-color: var(--rosso-chiaro); }
+.scelta .pallino { width: 20px; height: 20px; }
+.scelta-testi { display: flex; flex-direction: column; }
+.scelta-testo { font-weight: 700; }
+.scelta-sottotesto { font-size: 15px; color: var(--testo-tenue); }
+
+/* Campi dell'orario libero */
+.orario-libero { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.orario-libero[hidden], .campi-pausa[hidden] { display: none; }
+.riga-campi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.campi-pausa { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.etichetta { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--testo-tenue); }
+.campo {
+  min-height: 52px; padding: 0 10px;
+  font-size: 18px; /* almeno 16px: così l'iPhone non ingrandisce la pagina */
+  border: 2px solid var(--bordo); border-radius: 12px; background: #fff; color: var(--testo);
+}
+.riga-spunta { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.spunta { width: 26px; height: 26px; accent-color: var(--principale); }
+.errore { color: var(--rosso); font-weight: 600; }
+.errore:empty { display: none; }
+
+/* ------------------------------------------------------------ Messaggio e attesa */
+.messaggio {
+  position: fixed; left: 12px; right: 12px; z-index: 20;
+  bottom: calc(var(--barra-altezza) + var(--sicuro-basso) + 10px);
+  max-width: 560px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #27272a; color: #fff;
+  border-radius: var(--raggio); padding: 12px 14px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+.messaggio[hidden] { display: none; }
+.messaggio-azione {
+  flex: 0 0 auto; min-height: 44px; padding: 0 14px;
+  border: 0; border-radius: 10px; background: #fff; color: var(--testo); font-weight: 700;
+}
+
+.attesa {
+  position: fixed; inset: 0; z-index: 30;
+  background: rgb(0 0 0 / 0.45);
+  display: flex; align-items: center; justify-content: center;
+}
+.attesa[hidden] { display: none; }
+.attesa-box {
+  background: var(--carta); border-radius: 20px; padding: 28px 32px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.attesa-testo { font-weight: 700; }
+.rotella {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 5px solid var(--blu-chiaro); border-top-color: var(--principale);
+  animation: gira 0.9s linear infinite;
+}
+@keyframes gira { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rotella { animation-duration: 2.5s; }
+}
