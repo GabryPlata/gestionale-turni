@@ -193,7 +193,7 @@ export function disegnaRiepilogo(stato) {
           crea('span', { class: 'pallino', style: { background: r.colore } }), r.nome),
         crea('span', { class: 'ore-valore' },
           `${formattaOre(r.minutiLavorati)} su ${formattaOre(r.minutiMonteOre)}`),
-        crea('span', { class: 'barra', 'aria-hidden': 'true' },
+        crea('span', { class: 'barra-ore', 'aria-hidden': 'true' },
           crea('span', { style: { width: `${percentuale}%`, background: r.colore } })),
       );
     })),

@@ -316,7 +316,22 @@ window.addEventListener('unhandledrejection', (e) => mostraErrore(e.reason ?? ne
 
 // ---------------------------------------------------------------- Avvio
 
+/**
+ * Tiene aggiornata la variabile CSS --barra-altezza con l'altezza vera della
+ * barra in basso (cambia se il telefono ha il carattere ingrandito), così
+ * la fine della pagina e i messaggi non finiscono sotto i pulsanti.
+ */
+function seguiAltezzaBarra() {
+  const barra = document.querySelector('#barra');
+  if (!('ResizeObserver' in window)) return;
+  new ResizeObserver(() => {
+    if (barra.hidden) return;
+    document.documentElement.style.setProperty('--barra-altezza', `${barra.offsetHeight}px`);
+  }).observe(barra);
+}
+
 async function avvia() {
+  seguiAltezzaBarra();
   try {
     await aggiornaDatiSalvati(storage); // migrazioni, se i dati sono di una versione vecchia
     await caricaTutto();
