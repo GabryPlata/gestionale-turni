@@ -16,12 +16,13 @@
  * ⚠️ Per pubblicare un aggiornamento: `npm run nuova-versione` (vedi docs/PUBBLICAZIONE.md).
  */
 
-const VERSIONE = '1.0.0';
+const VERSIONE = '1.1.0';
 const NOME_CACHE = `turni-negozio-${VERSIONE}`;
 
 const FILE_APP = [
   './',
   './index.html',
+  './guida.html',
   './manifest.webmanifest',
   './css/stile.css',
   './icone/apple-touch-icon.png',

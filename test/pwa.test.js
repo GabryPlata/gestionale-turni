@@ -31,7 +31,7 @@ test('la versione di sw.js è uguale a quella di js/versione.js', () => {
 test('il service worker salva TUTTI i file dell\'app (e solo file che esistono)', () => {
   const elenco = fileNelServiceWorker();
   const attesi = [
-    './', './index.html', './manifest.webmanifest',
+    './', './index.html', './guida.html', './manifest.webmanifest',
     ...['css', 'js', 'icone'].flatMap((c) => tuttiIFile(join(RADICE, c)))
       .filter((p) => !p.endsWith('.DS_Store'))
       .map((p) => `./${relative(RADICE, p).split('\\').join('/')}`),

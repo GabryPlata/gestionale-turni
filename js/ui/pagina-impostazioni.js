@@ -72,6 +72,7 @@ function paginaMenu() {
     ['regole', '⏱️', 'Riposi e pause', `${c.riposoMinimoTraTurniOre} ore tra due turni, pausa oltre ${formattaOre(c.pausa.oltreOre * 60)} ore`],
     ['backup', '💾', 'Backup dei dati', descriviUltimoBackup(stato.meta?.ultimoBackup)],
     ['installa', '📲', 'Installa l\'app', eInstallata() ? 'Installata su questo telefono' : 'Icona sulla schermata Home'],
+    ['guida', '❓', 'Guida', 'Come si usa l\'app, passo per passo'],
   ];
 
   return {
@@ -84,7 +85,9 @@ function paginaMenu() {
             p.testo, crea('span', { class: 'avviso-freccia', 'aria-hidden': 'true' }, '›'))))),
       ) : null,
       crea('nav', { class: 'menu' }, voci.map(([sezione, icona, titolo, dettaglio]) => crea('button', {
-        class: 'menu-voce', onclick: () => vai('impostazioni', sezione),
+        class: 'menu-voce',
+        // La guida è una pagina a sé (guida.html), le altre voci sono pagine dell'app.
+        onclick: () => (sezione === 'guida' ? location.assign('guida.html') : vai('impostazioni', sezione)),
       },
       crea('span', { class: 'menu-icona', 'aria-hidden': 'true' }, icona),
       crea('span', { class: 'scelta-testi' },

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="color-scheme" content="light">
+  <title>Guida — Turni negozio</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="icone/favicon-48.png">
+  <link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/stile.css">
+</head>
+<!--
+  GUIDA PER LA RESPONSABILE
+  Pagina semplice, senza JavaScript, salvata dal service worker: si legge anche offline.
+  Usa sempre gli stessi nomi dei pulsanti che compaiono nell'app.
+  Se cambi un pulsante nell'app, aggiorna anche questa pagina.
+-->
+<body class="pagina-guida">
+  <header class="testata">
+    <div id="intestazione">
+      <div class="testata-riga">
+        <a class="testata-pulsante" href="./">‹ Torna all'app</a>
+      </div>
+      <h1 class="pagina-titolo">Guida</h1>
+      <p class="pagina-sottotitolo">Come si usa «Turni negozio»</p>
+    </div>
+  </header>
+
+  <main class="guida">
+    <nav class="riquadro indice" aria-label="Indice">
+      <h2>Cosa vuoi fare?</h2>
+      <ol>
+        <li><a href="#installare">Mettere l'app sul telefono</a></li>
+        <li><a href="#prima-volta">La prima volta: inserire il negozio</a></li>
+        <li><a href="#settimana">Preparare i turni della settimana</a></li>
+        <li><a href="#cambiare">Cambiare un turno</a></li>
+        <li><a href="#avvisi">Capire gli avvisi</a></li>
+        <li><a href="#whatsapp">Mandare i turni su WhatsApp</a></li>
+        <li><a href="#copia">La copia di sicurezza (backup)</a></li>
+        <li><a href="#problemi">Se qualcosa non va</a></li>
+      </ol>
+    </nav>
+
+    <section class="riquadro">
+      <h2>Da sapere subito</h2>
+      <ul>
+        <li><strong>Si salva tutto da solo.</strong> Non c'è nessun pulsante «Salva».</li>
+        <li><strong>Hai sbagliato?</strong> Tocca <span class="tasto">↶ Annulla</span> in basso:
+          torna indietro di una modifica. Puoi toccarlo più volte.</li>
+        <li><strong>I dati stanno solo su questo telefono.</strong> Non vanno su internet e
+          nessun altro li vede. Per questo è importante la
+          <a href="#copia">copia di sicurezza</a>.</li>
+        <li>Funziona <strong>anche senza internet</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="installare">
+      <h2>1. Mettere l'app sul telefono</h2>
+      <p>Così ha la sua icona sulla schermata Home, come le altre app.</p>
+      <h3>Con un telefono Android</h3>
+      <ol>
+        <li>Apri l'app con <strong>Chrome</strong>.</li>
+        <li>Tocca <span class="tasto">⚙️ Impostazioni</span> in alto a destra, poi
+          <span class="tasto">📲 Installa l'app</span>.</li>
+        <li>Tocca <span class="tasto">📲 Installa l'app</span> e conferma.
+          Se il pulsante non c'è, segui i passi scritti in quella pagina.</li>
+      </ol>
+      <h3>Con un iPhone</h3>
+      <ol>
+        <li>Apri l'app con <strong>Safari</strong>.</li>
+        <li>Tocca il pulsante Condividi (il quadrato con la freccia verso l'alto).</li>
+        <li>Tocca <span class="tasto">Aggiungi alla schermata Home</span>, poi
+          <span class="tasto">Aggiungi</span>.</li>
+      </ol>
+      <p class="attenzione">Da quel momento apri sempre l'app <strong>dall'icona</strong>.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="prima-volta">
+      <h2>2. La prima volta: inserire il negozio</h2>
+      <p>Si fa una volta sola. Dopo, ogni settimana bastano pochi tocchi.</p>
+      <ol>
+        <li>Tocca <span class="tasto">Inizia</span>. Si apre la pagina delle Impostazioni.</li>
+        <li><strong>Dipendenti</strong>: tocca <span class="tasto">+ Aggiungi una persona</span> per
+          ognuno. Scrivi il nome e scegli un colore. Poi indica:
+          <ul>
+            <li>le <strong>ore a settimana</strong> del contratto (con i pulsanti – e +);</li>
+            <li>il turno <strong>più corto</strong> e <strong>più lungo</strong> che può fare;</li>
+            <li>i <strong>giorni in cui non lavora mai</strong>;</li>
+            <li>se preferisce la mattina o il pomeriggio;</li>
+            <li>le sue <strong>competenze</strong> (per esempio la cassa).</li>
+          </ul>
+        </li>
+        <li><strong>Orari e persone necessarie</strong>: per ogni giorno, quando apre e chiude il
+          negozio e quante persone servono come minimo. Per esempio «dalle 8 alle 10 servono
+          2 persone, dalle 10 alle 20 ne servono 3». Se più giorni sono uguali, sistemane uno e
+          tocca <span class="tasto">Copia … su altri giorni</span>.</li>
+        <li><strong>Turni tipici</strong>: i turni che fate di solito (per esempio Mattina 8–13,
+          Pomeriggio 14–20). L'app sceglie tra questi.</li>
+        <li><strong>Competenze</strong> (se servono): cose che non tutti possono fare, come la cassa o
+          aprire e chiudere il negozio. Sotto, nelle <strong>regole</strong>, scegli quante persone
+          con quella competenza devono esserci sempre, all'apertura o alla chiusura.</li>
+        <li><strong>Giorni speciali</strong>: festivi, vigilie, chiusure. Si possono aggiungere anche
+          dopo, quando servono.</li>
+      </ol>
+      <p class="consiglio">In cima alle Impostazioni, sotto <strong>«Da sistemare»</strong>, l'app
+        ti dice se manca qualcosa. Tocca la riga per andare nel punto giusto.</p>
+      <p>Quando hai finito, tocca <span class="tasto">Torna ai turni</span>.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="settimana">
+      <h2>3. Preparare i turni della settimana</h2>
+      <ol>
+        <li>Con le frecce <span class="tasto">‹</span> <span class="tasto">›</span> in alto scegli
+          la settimana. Tocca le date per tornare a quella di oggi.</li>
+        <li>Tocca <span class="tasto">Prepara la settimana</span>.</li>
+        <li><strong>Chi c'è questa settimana?</strong> Se qualcuno è in ferie, malato o ha
+          un'esigenza, tocca <span class="tasto">+ Assenza o altra esigenza</span> sotto il suo nome,
+          scegli cosa (assente, solo mattina, solo pomeriggio, ore diverse) e i giorni.
+          Se è tutto come al solito, non fare niente.</li>
+        <li>Tocca <span class="tasto">Avanti ›</span>, poi <span class="tasto">Genera i turni</span>.
+          Aspetta qualche secondo.</li>
+        <li>Controlla i turni giorno per giorno e cambia quello che non ti convince
+          (vedi il punto 4).</li>
+      </ol>
+      <p class="consiglio">Per vedere tutta la settimana in una tabella tocca
+        <span class="tasto">Tutta la settimana</span> in alto. Per tornare alle schede colorate tocca
+        <span class="tasto">Giorno per giorno</span>.</p>
+      <p>Ti sei dimenticata un'assenza? In fondo alla pagina dei turni tocca
+        <span class="tasto">Cambia le esigenze</span>, aggiungila e genera di nuovo.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="cambiare">
+      <h2>4. Cambiare un turno</h2>
+      <p><strong>Tocca il turno</strong> (la scheda colorata con il nome). Si apre un menu:</p>
+      <ul>
+        <li><span class="tasto">Cambia orario</span>: scegli uno dei turni tipici, oppure
+          <span class="tasto">Altro orario…</span> per scegliere l'inizio, la fine e la pausa.</li>
+        <li><span class="tasto">Cambia persona</span>: dai il turno a qualcun altro. Se quella
+          persona lavorava già quel giorno, <strong>i due si scambiano</strong> i turni.</li>
+        <li><span class="tasto">🔒 Blocca</span>: quel turno resta così anche se generi di nuovo.</li>
+        <li><span class="tasto">Elimina turno</span>.</li>
+      </ul>
+      <p>Per aggiungere qualcuno in un giorno tocca <span class="tasto">+ Aggiungi un turno</span>
+        sotto le schede.</p>
+      <h3>Il lucchetto 🔒</h3>
+      <p>I turni che cambi o aggiungi tu si bloccano <strong>da soli</strong>. Così, se tocchi
+        <span class="tasto">Rigenera il resto</span>, l'app rifà solo gli altri turni e lascia i tuoi.
+        Per far decidere di nuovo all'app un turno bloccato, toccalo e scegli
+        <span class="tasto">🔓 Sblocca</span>.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="avvisi">
+      <h2>5. Capire gli avvisi</h2>
+      <p>L'app rispetta sempre le regole: ore del contratto, pause, almeno 11 ore di riposo
+        tra un turno e l'altro, un giorno libero a settimana. Se non riesce a fare tutto, te lo dice
+        con un <strong>riquadro rosso ⚠️</strong>. Per esempio:</p>
+      <ul>
+        <li>«Martedì 16:00–19:00 manca 1 persona»: in quella fascia c'è meno gente del necessario.</li>
+        <li>«Anna: 32 ore su 30»: di solito succede dopo una modifica fatta a mano.</li>
+      </ul>
+      <p><strong>Tocca l'avviso</strong> per aprire il giorno del problema. I giorni con un problema
+        hanno anche un <strong>pallino rosso</strong> in alto.</p>
+      <p>In fondo alla pagina, <strong>«Ore della settimana»</strong> mostra quante ore fa ognuno
+        rispetto al contratto.</p>
+      <p class="consiglio">Se manca una persona e non c'è nessuno libero, puoi chiedere a qualcuno di
+        fare un'ora in più. Oppure cambia i numeri in Impostazioni › Orari e persone necessarie.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="whatsapp">
+      <h2>6. Mandare i turni su WhatsApp</h2>
+      <ol>
+        <li>Nella pagina dei turni tocca
+          <span class="tasto verde">📤 Invia i turni su WhatsApp</span>.</li>
+        <li>Guarda l'immagine e controlla che sia giusta.</li>
+        <li>Tocca <span class="tasto">Invia…</span>, scegli <strong>WhatsApp</strong> e poi il gruppo
+          o la persona.</li>
+      </ol>
+      <p>Nell'immagine ci sono solo i turni e i giorni speciali: le note personali (per esempio
+        «visita medica») <strong>non</strong> compaiono.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="copia">
+      <h2>7. La copia di sicurezza (backup)</h2>
+      <p class="attenzione">I dati stanno solo su questo telefono. <strong>Se il telefono si rompe o
+        si perde, senza una copia di sicurezza i dati si perdono.</strong></p>
+      <h3>Fare la copia (una volta a settimana)</h3>
+      <ol>
+        <li><span class="tasto">⚙️ Impostazioni</span> ›
+          <span class="tasto">💾 Backup dei dati</span>.</li>
+        <li>Tocca <span class="tasto">Salva il backup…</span>.</li>
+        <li>Scegli <strong>WhatsApp</strong> e mandalo <strong>a te stessa</strong>. Puoi anche
+          salvarlo su Drive o mandarlo per email.</li>
+      </ol>
+      <p>Se non fai la copia da più di 7 giorni, l'app te lo ricorda con un riquadro giallo.</p>
+      <h3>Rimettere i dati (telefono nuovo, o qualcosa è andato storto)</h3>
+      <ol>
+        <li>Scarica sul telefono il file della copia: si chiama <em>backup-turni-</em> seguito
+          dalla data.</li>
+        <li>Nell'app: <span class="tasto">⚙️ Impostazioni</span> ›
+          <span class="tasto">💾 Backup dei dati</span> ›
+          <span class="tasto">Scegli il file di backup</span>.</li>
+        <li>Scegli il file, controlla la data e tocca <span class="tasto">Ripristina</span>.</li>
+      </ol>
+      <p>Attenzione: il ripristino <strong>sostituisce</strong> tutti i dati del telefono con quelli
+        della copia.</p>
+    </section>
+
+    <!-- ------------------------------------------------------------ -->
+    <section id="problemi">
+      <h2>8. Se qualcosa non va</h2>
+      <dl class="domande">
+        <dt>Ho sbagliato qualcosa.</dt>
+        <dd>Tocca <span class="tasto">↶ Annulla</span> in basso, anche più volte.</dd>
+
+        <dt>In basso è comparso «È pronta una nuova versione dell'app».</dt>
+        <dd>Tocca <span class="tasto">Aggiorna</span>: l'app si riapre aggiornata. I tuoi dati restano.</dd>
+
+        <dt>Una persona non lavora più qui.</dt>
+        <dd>Apri la sua scheda in Impostazioni › Dipendenti e spegni
+          <span class="tasto">Lavora ancora qui</span>. È meglio che eliminarla: i turni passati
+          restano con il suo nome.</dd>
+
+        <dt>Una persona è assente solo questa settimana.</dt>
+        <dd>Non cambiare la sua scheda: segnalo in <span class="tasto">Prepara la settimana</span>
+          (o <span class="tasto">Cambia le esigenze</span>).</dd>
+
+        <dt>L'app è vuota, i dati non ci sono più.</dt>
+        <dd>Controlla di averla aperta dall'icona sulla schermata Home. Se è vuota lo stesso, rimetti
+          l'ultima copia di sicurezza (punto 7).</dd>
+
+        <dt>Ho cambiato telefono.</dt>
+        <dd>Sul telefono vecchio fai una copia di sicurezza. Sul nuovo installa l'app (punto 1) e
+          rimetti la copia (punto 7).</dd>
+
+        <dt>Il pulsante «Invia…» scarica l'immagine invece di aprire WhatsApp.</dt>
+        <dd>Apri l'immagine dalla cartella Download e mandala da WhatsApp come una normale foto.</dd>
+      </dl>
+    </section>
+
+    <a class="pulsante principale largo torna" href="./">‹ Torna all'app</a>
+  </main>
+</body>
+</html>

@@ -56,6 +56,7 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
 ## Struttura
 ```
 index.html                 pagina dell'app (contenitori vuoti riempiti da js/app.js)
+guida.html                 guida per la responsabile (HTML statico, offline, aperta da Impostazioni › Guida)
 manifest.webmanifest       nome, icone e colori dell'app installata
 sw.js                      service worker: cache offline (FILE_APP) e aggiornamenti
 icone/                     icone PNG generate da strumenti/crea-icone.js
@@ -126,7 +127,7 @@ docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore
 4. ✅ Impostazioni, procedura guidata settimanale e avvisi
 5. ✅ Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. ✅ PWA completa (manifest, icone, service worker) + docs/PUBBLICAZIONE.md
-7. Guida per la responsabile
+7. ✅ Guida per la responsabile (guida.html, dentro l'app invece di docs/GUIDA-RESPONSABILE.md)
 
 ## Note sul motore
 - Soluzione = tabella dipendenti × 7 giorni (cella = turno o riposo): "un turno al giorno" è garantito
@@ -173,6 +174,11 @@ docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore
 - Attivo solo su HTTPS; in locale con `?sw=1`. Ogni file nuovo va in FILE_APP (test/pwa.test.js).
 - Ogni pubblicazione: `npm run nuova-versione` (altrimenti i telefoni non si aggiornano).
 - iPhone: l'app installata ha storage separato da Safari → spostare i dati con backup/ripristino.
+
+## Note sulla guida
+- guida.html usa ESATTAMENTE i testi dei pulsanti dell'app (es. «Prepara la settimana»):
+  se cambi un pulsante, aggiorna anche la guida. Linguaggio semplice, passi numerati,
+  nessun termine tecnico (backup = «copia di sicurezza»).
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

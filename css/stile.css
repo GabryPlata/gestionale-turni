@@ -451,3 +451,30 @@ input.campo { padding: 0 12px; }
 .messaggio.aggiornamento { background: var(--blu); bottom: calc(var(--barra-altezza) + 76px); }
 .passi { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 .stato-ok { color: #15803d; font-weight: 700; }
+
+/* ------------------------------------------------------------ Fase 7: guida per la responsabile */
+a.testata-pulsante { display: inline-flex; align-items: center; text-decoration: none; }
+a.pulsante { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.pagina-guida { padding-bottom: 32px; }
+.guida section { margin-bottom: 26px; }
+.guida section:not(.riquadro) > h2 { scroll-margin-top: 12px; }
+.guida h3 { font-size: 18px; margin: 16px 0 6px; }
+.guida p, .guida li, .guida dd { margin: 6px 0; }
+.guida ol, .guida ul { padding-left: 24px; margin: 6px 0; }
+.guida li { margin: 8px 0; }
+.guida a { color: var(--principale); font-weight: 600; }
+.indice ol { padding-left: 24px; }
+.indice li { margin: 4px 0; }
+.indice a { display: inline-block; min-height: 40px; line-height: 40px; }
+.tasto {
+  display: inline-block; padding: 1px 8px; border-radius: 8px;
+  background: var(--blu-chiaro); color: var(--blu); font-weight: 700; white-space: nowrap;
+}
+.tasto.verde { background: #dcfce7; color: #166534; }
+.attenzione { background: var(--rosso-chiaro); color: #7f1d1d; border-radius: 10px; padding: 10px 12px; }
+.consiglio { background: #fef3c7; color: #78350f; border-radius: 10px; padding: 10px 12px; }
+.consiglio::before { content: "💡 "; }
+.domande dt { font-weight: 700; margin-top: 14px; }
+.domande dd { margin-left: 0; }
+.torna { margin-top: 10px; }
+.testata h1.pagina-titolo { font-size: 24px; }

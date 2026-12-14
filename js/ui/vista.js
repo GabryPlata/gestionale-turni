@@ -287,6 +287,7 @@ export function disegnaBenvenuto(azioni) {
     crea('p', {}, 'Per iniziare inserisci i dipendenti, gli orari del negozio e i turni tipici. '
       + 'Si fa una volta sola: poi ogni settimana bastano pochi tocchi.'),
     crea('button', { class: 'pulsante principale largo', onclick: azioni.inizia }, 'Inizia'),
+    crea('a', { class: 'pulsante secondario largo', href: 'guida.html' }, '❓ Leggi la guida'),
     crea('p', { class: 'nota' }, 'Vuoi solo dare un\'occhiata? Puoi provare l\'app con dati inventati '
       + '(potrai cancellarli dopo).'),
     crea('button', { class: 'pulsante secondario largo', onclick: azioni.caricaEsempio },
