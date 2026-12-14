@@ -8,7 +8,7 @@
  */
 
 import { crea } from './elementi.js';
-import { descriviTurno, turnoBreve } from './formato.js';
+import { descriviTurno, turnoBreve, descriviEccezione } from './formato.js';
 import { giornoEffettivo } from '../motore/contesto.js';
 import {
   NOMI_GIORNI, NOMI_GIORNI_BREVI, etichettaSettimana, etichettaData, formattaOre,
@@ -39,6 +39,10 @@ function avvisiDelGiorno(stato, g) {
 export function disegnaIntestazione(stato, azioni) {
   const questa = stato.settimana === settimanaCorrente();
   return [
+    crea('div', { class: 'testata-riga' },
+      crea('h1', {}, 'Turni negozio'),
+      crea('button', { class: 'testata-pulsante', onclick: azioni.apriImpostazioni }, '⚙️ Impostazioni'),
+    ),
     crea('div', { class: 'navigazione' },
       crea('button', { class: 'freccia', 'aria-label': 'Settimana precedente', onclick: () => azioni.cambiaSettimana(-1) }, '‹'),
       crea('button', { class: 'titolo-settimana', onclick: azioni.vaiAOggi },
@@ -94,9 +98,8 @@ export function disegnaGiorno(stato, azioni) {
       crea('h2', {}, etichettaData(info.data)),
       crea('p', { class: `giorno-orari${info.speciale ? ' speciale' : ''}` }, orari),
     ),
-    disegnaAvvisi(avvisiDelGiorno(stato, g)),
-    stato.turni.length === 0
-      ? crea('p', { class: 'vuoto' }, 'Questa settimana non ha ancora turni. Tocca «Genera turni» qui sotto.')
+    disegnaAvvisi(avvisiDelGiorno(stato, g), null),
+    stato.turni.length === 0 ? disegnaSettimanaVuota(azioni)
       : turni.length === 0 && info.aperto ? crea('p', { class: 'vuoto' }, 'Nessun turno in questo giorno.') : null,
     crea('div', { class: 'cards' }, turni.map((t) => disegnaCard(stato, t, soglia, azioni))),
     crea('button', { class: 'pulsante secondario largo aggiungi', onclick: () => azioni.aggiungiTurno(g) },
@@ -165,14 +168,85 @@ export function disegnaSettimana(stato, azioni) {
 
 // ---------------------------------------------------------------- Riepilogo e avvisi
 
-function disegnaAvvisi(avvisi) {
+/**
+ * Elenco di avvisi. Se `apriGiorno` è dato, gli avvisi di un giorno preciso
+ * diventano pulsanti che aprono quel giorno.
+ */
+function disegnaAvvisi(avvisi, apriGiorno) {
   if (avvisi.length === 0) return null;
   return crea('ul', { class: 'avvisi' },
-    avvisi.map((a) => crea('li', { class: `avviso ${a.livello}` }, a.testo)));
+    avvisi.map((a) => crea('li', {},
+      apriGiorno && a.giorno !== null
+        ? crea('button', { class: `avviso ${a.livello} toccabile`, onclick: () => apriGiorno(a.giorno) },
+          a.testo, crea('span', { class: 'avviso-freccia', 'aria-hidden': 'true' }, '›'))
+        : crea('div', { class: `avviso ${a.livello}` }, a.testo))));
+}
+
+/** Settimana senza turni: invito a prepararla. */
+function disegnaSettimanaVuota(azioni) {
+  return crea('div', { class: 'invito' },
+    crea('p', {}, 'Questa settimana non ha ancora turni.'),
+    crea('button', { class: 'pulsante principale largo', onclick: azioni.apriProcedura }, 'Prepara la settimana'),
+  );
+}
+
+/** Esigenze della settimana (assenze ecc.) e giorni speciali, con il pulsante per cambiarle. */
+export function disegnaEsigenze(stato, azioni) {
+  const eccezioni = stato.eccezioni.filter((e) => e.settimana === stato.settimana);
+  const speciali = GIORNI
+    .map((g) => giornoEffettivo(stato.negozio, stato.giorniSpeciali, stato.settimana, g))
+    .filter((info) => info.speciale);
+
+  const righe = [
+    ...speciali.map((info) => crea('li', {},
+      crea('span', { class: 'esigenza-chi' }, etichettaData(info.data)),
+      info.aperto ? `Orario speciale ${info.apertura}–${info.chiusura}` : 'Negozio chiuso',
+      info.speciale.nota ? ` · ${info.speciale.nota}` : '')),
+    ...eccezioni.map((e) => {
+      const dip = trovaDipendente(stato, e.dipendenteId);
+      return crea('li', {},
+        crea('span', { class: 'esigenza-chi' },
+          crea('span', { class: 'pallino', style: { background: dip.colore } }), dip.nome),
+        descriviEccezione(e));
+    }),
+  ];
+
+  return crea('section', { class: 'esigenze' },
+    crea('h2', {}, 'Esigenze della settimana'),
+    righe.length ? crea('ul', { class: 'esigenze-elenco' }, righe)
+      : crea('p', { class: 'nota' }, 'Nessuna: tutti come al solito.'),
+    crea('button', { class: 'pulsante secondario largo', onclick: azioni.apriProcedura }, 'Cambia le esigenze'),
+  );
+}
+
+// ---------------------------------------------------------------- Parti comuni alle pagine
+
+/** Intestazione semplice delle altre pagine: "‹ Indietro" e titolo. */
+export function intestazionePagina(titolo, { indietro, sottotitolo = null }) {
+  return [
+    crea('div', { class: 'testata-riga' },
+      crea('button', { class: 'testata-pulsante', onclick: indietro }, '‹ Indietro'),
+    ),
+    crea('h2', { class: 'pagina-titolo' }, titolo),
+    sottotitolo ? crea('p', { class: 'pagina-sottotitolo' }, sottotitolo) : null,
+  ];
+}
+
+/** Barra in basso: Annulla + un pulsante principale. */
+export function barraPulsanti({ puoAnnullare, annulla, principale }) {
+  return [
+    crea('button', {
+      id: 'pulsante-annulla',
+      class: 'pulsante secondario',
+      disabled: !puoAnnullare,
+      onclick: annulla,
+    }, '↶ Annulla'),
+    principale ? crea('button', { class: 'pulsante principale', onclick: principale.azione }, principale.testo) : null,
+  ];
 }
 
 /** Ore di ogni persona e avvisi che non riguardano un giorno preciso. */
-export function disegnaRiepilogo(stato) {
+export function disegnaRiepilogo(stato, azioni) {
   const { riepilogo, avvisi } = stato.verifica;
   // Nella vista settimana si vedono tutti gli avvisi; nella vista giorno
   // quelli del giorno sono già in alto, qui restano quelli "della settimana".
@@ -182,7 +256,7 @@ export function disegnaRiepilogo(stato) {
   return crea('section', { class: 'riepilogo' },
     daMostrare.length ? [
       crea('h2', {}, stato.vista === 'settimana' ? 'Da controllare' : 'Da controllare nella settimana'),
-      disegnaAvvisi(daMostrare),
+      disegnaAvvisi(daMostrare, azioni.apriGiorno),
     ] : null,
     crea('h2', {}, 'Ore della settimana'),
     crea('ul', { class: 'ore' }, riepilogo.map((r) => {
@@ -210,9 +284,12 @@ export function disegnaBenvenuto(azioni) {
   return crea('section', { class: 'benvenuto' },
     crea('h2', {}, 'Benvenuta!'),
     crea('p', {}, 'Su questo telefono non ci sono ancora dati del negozio.'),
-    crea('p', {}, 'Le impostazioni (dipendenti, orari, modelli di turno) arriveranno nella prossima versione. '
-      + 'Intanto puoi provare l\'app con dei dati inventati.'),
-    crea('button', { class: 'pulsante principale largo', onclick: azioni.caricaEsempio },
+    crea('p', {}, 'Per iniziare inserisci i dipendenti, gli orari del negozio e i turni tipici. '
+      + 'Si fa una volta sola: poi ogni settimana bastano pochi tocchi.'),
+    crea('button', { class: 'pulsante principale largo', onclick: azioni.inizia }, 'Inizia'),
+    crea('p', { class: 'nota' }, 'Vuoi solo dare un\'occhiata? Puoi provare l\'app con dati inventati '
+      + '(potrai cancellarli dopo).'),
+    crea('button', { class: 'pulsante secondario largo', onclick: azioni.caricaEsempio },
       'Prova con dati di esempio'),
   );
 }

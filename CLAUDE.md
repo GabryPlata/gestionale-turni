@@ -57,11 +57,12 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
 ```
 index.html                 pagina dell'app (contenitori vuoti riempiti da js/app.js)
 css/stile.css              stile mobile-first (pulsanti ≥ 48px, safe-area dell'iPhone)
-js/app.js                  controller: stato, azioni, salvataggio automatico, Annulla
+js/app.js                  avvio e smistamento tra le pagine (#/, #/prepara, #/impostazioni/…)
 js/config/vincoli.js       parametri dei vincoli e pesi delle preferenze
 js/modello/schema.js       forma dei dati, costruttori, etichette, colori
 js/modello/tempo.js        utilità su orari e settimane (puro)
 js/modello/migrazioni.js   migrazioni dei dati tra versioni
+js/modello/controlli.js    controlli sulle impostazioni, in italiano (PURO, testato)
 js/storage/storage.js      interfaccia di storage (unica usata dall'app)
 js/storage/indexeddb.js    backend IndexedDB (telefono)
 js/storage/memoria.js      backend in memoria (test)
@@ -74,6 +75,13 @@ js/motore/greedy.js        base = settimana precedente, poi aggiunte greedy
 js/motore/ricerca-locale.js simulated annealing + rifinitura finale
 js/motore/casuale.js       generatore casuale con seme (risultati ripetibili)
 js/motore/lavoratore.js    Web Worker che esegue genera()
+js/ui/stato.js             stato dell'app, coda dei salvataggi, Annulla (turni e record)
+js/ui/router.js            navigazione con #/… (il tasto Indietro del telefono funziona)
+js/ui/pagina-turni.js      settimana: card, tabella, menu del turno, Rigenera
+js/ui/pagina-procedura.js  procedura guidata: esigenze della settimana → Genera
+js/ui/pagina-impostazioni.js  menu impostazioni, turni scomodi, riposi e pause
+js/ui/impostazioni-*.js    dipendenti; orari/fasce, turni tipici, competenze, giorni speciali
+js/ui/moduli.js            campi dei moduli (numero –/+, interruttore, giorni, colori…)
 js/ui/dati.js              lettura/salvataggio per l'interfaccia + input del motore
 js/ui/motore-in-background.js  genera() nel worker (piano B: nella pagina)
 js/ui/modifiche.js         modifiche manuali ai turni (PURO, testato)
@@ -101,7 +109,7 @@ docs/                      guide (fasi 6–7)
 1. ✅ Struttura, Git, modello dati, storage, dati di esempio
 2. ✅ Motore di generazione + test per ogni vincolo
 3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) + prima pubblicazione su GitHub Pages
-4. Procedura guidata settimanale e avvisi
+4. ✅ Impostazioni, procedura guidata settimanale e avvisi
 5. Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
 7. Guida per la responsabile
@@ -123,7 +131,15 @@ docs/                      guide (fasi 6–7)
 - Un turno aggiunto/modificato a mano diventa **bloccato** (Rigenera non lo tocca); si sblocca dal menu.
 - Cambia persona: se l'altra lavora già quel giorno, i due turni si scambiano.
 - A settimana vuota gli avvisi non si mostrano (sarebbero solo "manca 1 persona" ovunque).
-- Le Impostazioni non esistono ancora (fase 4): a dati vuoti c'è "Prova con dati di esempio".
+- Pagine = funzioni che restituiscono `{ intestazione, contenuto, barra }`; app.js le sceglie dall'indirizzo.
+- Le pagine modificano i dati SOLO tramite stato.js: `modificaTurni`, `salvaRecord`, `aggiornaRecord`
+  (questa parte dalla versione più recente del record). Tutto passa da una **coda**: un salvataggio alla volta.
+- Annulla vale anche per le impostazioni: si registra com'era il record prima. Modifiche allo stesso
+  campo entro 4 s (`chiave` uguale) = una sola voce (lettere di un nome, tocchi su +).
+- Nei moduli i campi non ridisegnano la pagina (si perderebbe il campo attivo); solo aggiunte ed
+  eliminazioni ridisegnano. I testi si salvano dopo 0,5 s di pausa e subito se l'app va in background.
+- Nomi delle classi CSS: sempre specifici (un nome condiviso ha già tagliato la barra in basso).
+- A dati vuoti: "Inizia" (negozio con 2 turni tipici → Impostazioni) oppure "Prova con dati di esempio".
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

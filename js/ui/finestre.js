@@ -10,6 +10,8 @@
 import { crea, sostituisci } from './elementi.js';
 import { orariSelezionabili, descriviModello, durataInParole } from './formato.js';
 import { controllaOrario, orarioDaModello } from './modifiche.js';
+import * as moduli from './moduli.js';
+import { TIPI_ECCEZIONE } from '../modello/schema.js';
 
 const finestra = () => document.querySelector('#finestra');
 
@@ -164,6 +166,67 @@ export function chiediOrario({ titolo, sottotitolo, modelli, iniziale }) {
         apriAltro,
       ),
       altro,
+    ];
+  });
+}
+
+// ---------------------------------------------------------------- Esigenza della settimana
+
+/**
+ * Dettagli di un'esigenza (eccezione) di una persona:
+ * giorni interessati (o tutta la settimana), ore se "ore diverse", nota.
+ * `iniziale` = { tipo, giorni, oreSettimanali, nota }.
+ * Restituisce { giorni, oreSettimanali, nota } oppure null.
+ */
+export function chiediEsigenza({ nome, iniziale }) {
+  return apri((chiudi) => {
+    const valori = {
+      giorni: [...(iniziale.giorni ?? [])],
+      oreSettimanali: iniziale.oreSettimanali ?? 20,
+      nota: iniziale.nota ?? '',
+    };
+    const conOre = iniziale.tipo === 'ore-diverse';
+    const soloNota = iniziale.tipo === 'nota';
+
+    const sceltaGiorni = moduli.giorni({ valore: valori.giorni, alCambio: (g) => { valori.giorni = g; } });
+    const tutta = moduli.interruttore({
+      valore: valori.giorni.length === 0,
+      testo: 'Tutta la settimana',
+      alCambio: (si) => {
+        sceltaGiorni.hidden = si;
+        if (si) valori.giorni = [];
+      },
+    });
+    sceltaGiorni.hidden = valori.giorni.length === 0;
+    const errore = crea('p', { class: 'errore', role: 'alert' });
+
+    return [
+      ...intestazione(`${nome}: ${TIPI_ECCEZIONE[iniziale.tipo].toLowerCase()}`, null),
+      conOre
+        ? moduli.campo('Ore da lavorare questa settimana', moduli.numero({
+          valore: valori.oreSettimanali, min: 0, max: 60, passo: 1,
+          formato: (v) => `${v} ore`, alCambio: (v) => { valori.oreSettimanali = v; },
+        }))
+        : moduli.campo(soloNota ? 'Per quali giorni?' : 'In quali giorni?', crea('div', { class: 'pila' }, tutta, sceltaGiorni)),
+      moduli.campo(soloNota ? 'Nota' : 'Nota (facoltativa)',
+        moduli.testo({ valore: valori.nota, segnaposto: 'Es. visita medica', alCambio: (t) => { valori.nota = t; } })),
+      errore,
+      crea('button', {
+        class: 'pulsante principale largo',
+        onclick: () => {
+          moduli.salvaCampiInSospeso(); // la nota appena scritta
+          const tuttaAccesa = sceltaGiorni.hidden;
+          if (!conOre && !tuttaAccesa && valori.giorni.length === 0) {
+            errore.textContent = 'Scegli almeno un giorno, oppure «Tutta la settimana»';
+            return;
+          }
+          chiudi({
+            giorni: conOre || tuttaAccesa ? [] : valori.giorni,
+            oreSettimanali: conOre ? valori.oreSettimanali : null,
+            nota: valori.nota.trim(),
+          });
+        },
+      }, 'Conferma'),
     ];
   });
 }

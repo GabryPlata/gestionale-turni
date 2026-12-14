@@ -85,3 +85,35 @@ export function durataInParole(minuti) {
   if (resto > 0) parti.push(`${resto} minuti`);
   return parti.join(' e ') || '0 minuti';
 }
+
+// ---------------------------------------------------------------- Esigenze della settimana
+
+const GIORNI_MINUSCOLI = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+
+/** [3] → "giovedì", [0, 2] → "lunedì e mercoledì", [0,1,2] → "lunedì, martedì e mercoledì", [] → "tutta la settimana". */
+export function giorniInParole(giorni) {
+  if (!giorni || giorni.length === 0 || giorni.length === 7) return 'tutta la settimana';
+  const nomi = [...giorni].sort((a, b) => a - b).map((g) => GIORNI_MINUSCOLI[g]);
+  if (nomi.length === 1) return nomi[0];
+  return `${nomi.slice(0, -1).join(', ')} e ${nomi.at(-1)}`;
+}
+
+/**
+ * Testo di un'esigenza (eccezione) settimanale, es.
+ *   "Assente giovedì · Visita medica"
+ *   "Solo pomeriggio, tutta la settimana"
+ *   "20 ore questa settimana"
+ */
+export function descriviEccezione(e) {
+  const quando = giorniInParole(e.giorni);
+  const tutta = quando === 'tutta la settimana';
+  let testo;
+  switch (e.tipo) {
+    case 'assente': testo = tutta ? 'Assente tutta la settimana' : `Assente ${quando}`; break;
+    case 'solo-mattina': testo = tutta ? 'Solo mattina, tutta la settimana' : `Solo mattina ${quando}`; break;
+    case 'solo-pomeriggio': testo = tutta ? 'Solo pomeriggio, tutta la settimana' : `Solo pomeriggio ${quando}`; break;
+    case 'ore-diverse': testo = `${String(e.oreSettimanali ?? 0).replace('.', ',')} ore questa settimana`; break;
+    default: testo = tutta ? 'Nota' : `Nota per ${quando}`;
+  }
+  return e.nota ? `${testo} · ${e.nota}` : testo;
+}

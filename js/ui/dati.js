@@ -4,13 +4,14 @@
  */
 
 import * as storage from '../storage/storage.js';
-import { ID_NEGOZIO, ID_PARAMETRI, nuovaSettimana } from '../modello/schema.js';
+import { ID_NEGOZIO, ID_PARAMETRI, nuovaSettimana, nuoviParametri } from '../modello/schema.js';
 import { configEffettiva } from '../config/vincoli.js';
 import { aggiungiGiorni } from '../modello/tempo.js';
 
 /**
  * Impostazioni generali (cambiano solo dalle Impostazioni):
- *   { negozio, dipendenti, giorniSpeciali, eccezioni, config }
+ *   { negozio, dipendenti, giorniSpeciali, eccezioni, parametri, config }
+ * parametri = personalizzazioni salvate; config = valori predefiniti + personalizzazioni.
  * negozio è null se l'app non è ancora stata configurata.
  */
 export async function caricaImpostazioni() {
@@ -21,7 +22,14 @@ export async function caricaImpostazioni() {
     storage.elenca('giorniSpeciali'),
     storage.elenca('eccezioni'),
   ]);
-  return { negozio, dipendenti, giorniSpeciali, eccezioni, config: configEffettiva(parametri ?? {}) };
+  return {
+    negozio,
+    dipendenti,
+    giorniSpeciali: giorniSpeciali.sort((a, b) => a.data.localeCompare(b.data)),
+    eccezioni,
+    parametri: parametri ?? nuoviParametri(),
+    config: configEffettiva(parametri ?? {}),
+  };
 }
 
 /**

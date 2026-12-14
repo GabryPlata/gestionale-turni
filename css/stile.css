@@ -26,6 +26,9 @@
 
 * { box-sizing: border-box; }
 
+/* "hidden" deve vincere su qualsiasi display impostato dalle classi */
+[hidden] { display: none !important; }
+
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -58,7 +61,14 @@ h1, h2, p { margin: 0; }
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
 }
 #intestazione { max-width: 640px; margin: 0 auto; }
-.testata h1 { font-size: 16px; font-weight: 600; opacity: 0.85; text-align: center; }
+.testata-riga { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; }
+.testata h1 { font-size: 17px; font-weight: 700; }
+.testata-pulsante {
+  min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
+  background: rgb(255 255 255 / 0.15); color: #fff; font-size: 16px; font-weight: 600;
+}
+.pagina-titolo { font-size: 24px; margin: 6px 0 2px; }
+.pagina-sottotitolo { font-size: 15px; opacity: 0.85; }
 
 .navigazione { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .freccia {
@@ -297,3 +307,127 @@ section h2 { font-size: 20px; margin: 18px 0 10px; }
 @media (prefers-reduced-motion: reduce) {
   .rotella { animation-duration: 2.5s; }
 }
+
+/* ------------------------------------------------------------ Fase 4: avvisi toccabili, esigenze, procedura */
+.avviso.toccabile {
+  width: 100%; border: 0; text-align: left;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.avviso-freccia { font-size: 26px; line-height: 1; opacity: 0.6; }
+.avvisi li { list-style: none; }
+
+.invito {
+  background: var(--carta); border-radius: var(--raggio); padding: 18px;
+  display: flex; flex-direction: column; gap: 14px; text-align: center;
+}
+.spiegazione { color: var(--testo-tenue); margin-bottom: 14px; }
+.nota.centrata { text-align: center; }
+.pulsante.grande { min-height: 64px; font-size: 21px; margin-top: 8px; }
+.pulsante.piccolo { min-height: 46px; font-size: 16px; }
+.pulsante.pericolo-leggero { background: transparent; color: var(--rosso); border: 2px solid var(--rosso-chiaro); margin-top: 8px; }
+
+.esigenze-elenco { list-style: none; margin: 0 0 12px; padding: 0; background: var(--carta); border-radius: var(--raggio); }
+.esigenze-elenco li { padding: 10px 14px; border-bottom: 1px solid #eee; }
+.esigenze-elenco li:last-child { border-bottom: 0; }
+.esigenza-chi { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; margin-right: 8px; }
+
+.riepilogo-punti { margin: 0; padding: 14px 14px 14px 34px; background: var(--carta); border-radius: var(--raggio); }
+.riepilogo-punti li { margin: 4px 0; }
+
+/* Persone nella procedura guidata */
+.elenco-persone { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.persona { background: var(--carta); border-radius: var(--raggio); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.persona-testa { display: flex; align-items: center; gap: 10px; }
+.persona-nome { font-size: 20px; font-weight: 700; }
+.persona-solito { color: var(--testo-tenue); font-size: 15px; }
+.esigenza { display: flex; align-items: stretch; gap: 6px; }
+.esigenza-testo {
+  flex: 1; min-height: 48px; text-align: left; padding: 8px 12px;
+  border: 0; border-radius: 10px; background: #fef3c7; color: #78350f; font-weight: 600;
+}
+.esigenza-togli, .togli {
+  flex: 0 0 48px; min-height: 48px; border: 0; border-radius: 10px;
+  background: #f4f4f5; color: var(--testo-tenue); font-size: 18px;
+}
+.persona-aggiungi {
+  min-height: 48px; border: 2px dashed #93c5fd; border-radius: 10px;
+  background: transparent; color: var(--principale); font-weight: 700;
+}
+
+/* ------------------------------------------------------------ Impostazioni */
+.menu { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.menu.tenue { opacity: 0.7; }
+.menu-voce {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  min-height: 64px; padding: 10px 14px; text-align: left;
+  border: 0; border-radius: var(--raggio); background: var(--carta);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+.menu-voce .scelta-testi { flex: 1; }
+.menu-icona { font-size: 26px; width: 34px; text-align: center; }
+.pallino.grande { width: 22px; height: 22px; }
+
+.riquadro {
+  background: var(--carta); border-radius: var(--raggio); padding: 14px;
+  display: flex; flex-direction: column; gap: 14px; margin-bottom: 14px;
+}
+.riquadro-titolo { font-size: 19px; font-weight: 700; margin: 0; }
+.riquadro-testa { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sottotitolo { margin: 4px 0 -6px; font-size: 16px; }
+.campo-modulo { display: flex; flex-direction: column; gap: 6px; }
+.campo-etichetta { font-weight: 600; font-size: 16px; }
+.campo-aiuto { color: var(--testo-tenue); font-size: 14px; }
+.campo-modulo .campo, .riga-togli .campo { width: 100%; }
+input.campo { padding: 0 12px; }
+.pila { display: flex; flex-direction: column; gap: 10px; }
+.riga-togli { display: flex; gap: 8px; align-items: center; }
+
+/* Numero con – e + */
+.numero { display: flex; align-items: center; gap: 8px; }
+.numero-pulsante {
+  flex: 0 0 52px; height: 52px; border-radius: 12px;
+  border: 2px solid var(--blu-chiaro); background: #fff; color: var(--principale);
+  font-size: 28px; font-weight: 700; line-height: 1;
+}
+.numero-valore { flex: 1; text-align: center; font-size: 20px; font-weight: 700; }
+
+/* Interruttore sì/no */
+.interruttore-riga { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; }
+.interruttore-testi { display: flex; flex-direction: column; }
+.interruttore-testo { font-weight: 600; }
+.interruttore-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.interruttore-grafica {
+  flex: 0 0 56px; height: 32px; border-radius: 99px; background: #d4d4d8; position: relative;
+  transition: background 0.15s;
+}
+.interruttore-grafica::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.3); transition: transform 0.15s;
+}
+.interruttore-input:checked + .interruttore-grafica { background: var(--principale); }
+.interruttore-input:checked + .interruttore-grafica::after { transform: translateX(24px); }
+.interruttore-input:focus-visible + .interruttore-grafica { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* Segmenti, giorni, colori */
+.segmenti { display: flex; background: #f4f4f5; border-radius: 12px; padding: 3px; }
+.segmento { flex: 1; min-height: 46px; border: 0; border-radius: 10px; background: transparent; font-size: 16px; }
+.segmento.acceso { background: var(--principale); color: #fff; font-weight: 700; }
+.giorni-interruttori { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.giorno-interruttore {
+  min-height: 48px; border: 2px solid #e4e4e7; border-radius: 10px; background: #fff;
+  font-size: 14px; padding: 0;
+}
+.giorno-interruttore.acceso { background: var(--principale); border-color: var(--principale); color: #fff; font-weight: 700; }
+.colori { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.colore { height: 46px; border: 3px solid transparent; border-radius: 12px; }
+.colore.acceso { border-color: var(--testo); box-shadow: inset 0 0 0 3px #fff; }
+
+/* Fasce di persone necessarie */
+.fasce { display: flex; flex-direction: column; gap: 10px; }
+.fascia { border: 2px solid #f4f4f5; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.fascia-persone { display: flex; gap: 8px; }
+.fascia-persone .numero { flex: 1; }
+.regola { border: 2px solid #f4f4f5; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+
+.passati { margin-top: 18px; }
+.passati summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; color: var(--testo-tenue); cursor: pointer; }

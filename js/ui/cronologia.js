@@ -27,6 +27,11 @@ export function creaCronologia(massimo = 30) {
       return pila.pop() ?? null;
     },
 
+    /** L'ultima voce SENZA toglierla (null se vuota): serve a raggruppare modifiche di fila. */
+    ultima() {
+      return pila.at(-1) ?? null;
+    },
+
     /** C'è qualcosa da annullare? */
     puoAnnullare() {
       return pila.length > 0;
