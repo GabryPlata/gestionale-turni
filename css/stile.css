@@ -431,3 +431,17 @@ input.campo { padding: 0 12px; }
 
 .passati { margin-top: 18px; }
 .passati summary { min-height: 48px; display: flex; align-items: center; font-weight: 600; color: var(--testo-tenue); cursor: pointer; }
+
+/* ------------------------------------------------------------ Fase 5: WhatsApp, backup */
+.pulsante.whatsapp { background: #15803d; color: #fff; margin: 14px 0 4px; }
+.anteprima {
+  width: 100%; height: auto; border-radius: 12px;
+  border: 1px solid var(--bordo); box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.promemoria {
+  background: #fef3c7; color: #78350f; border-radius: var(--raggio);
+  padding: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;
+}
+.promemoria-pulsanti { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+.ultimo-backup { font-weight: 700; }
+.ultimo-backup.mai { color: var(--rosso); }

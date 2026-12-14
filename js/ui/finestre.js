@@ -231,6 +231,25 @@ export function chiediEsigenza({ nome, iniziale }) {
   });
 }
 
+// ---------------------------------------------------------------- Anteprima di un'immagine
+
+/**
+ * Mostra un'immagine con un pulsante (es. "Invia su WhatsApp").
+ * `quandoTocchi` viene chiamata DENTRO il tocco sul pulsante: serve per aprire
+ * la finestra "Condividi" del telefono, che i browser permettono solo così.
+ * Restituisce ciò che restituisce quandoTocchi (o null se si chiude).
+ */
+export function mostraAnteprima({ titolo, sottotitolo, url, descrizione, testoPulsante, quandoTocchi }) {
+  return apri((chiudi) => [
+    ...intestazione(titolo, sottotitolo),
+    crea('img', { class: 'anteprima', src: url, alt: descrizione }),
+    crea('button', {
+      class: 'pulsante principale largo grande',
+      onclick: () => chiudi(quandoTocchi()),
+    }, testoPulsante),
+  ]);
+}
+
 // ---------------------------------------------------------------- Messaggio in basso
 
 let timerMessaggio = null;

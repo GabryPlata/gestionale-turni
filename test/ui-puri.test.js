@@ -143,3 +143,12 @@ test('cronologia: tiene al massimo le ultime N modifiche', () => {
   assert.equal(c.annulla().descrizione, 'm3');
   assert.equal(c.annulla(), null);
 });
+
+test('cronologia: svuota dimentica tutto', () => {
+  const c = creaCronologia();
+  c.registra({ descrizione: 'a' });
+  c.registra({ descrizione: 'b' });
+  c.svuota();
+  assert.equal(c.puoAnnullare(), false);
+  assert.equal(c.annulla(), null);
+});

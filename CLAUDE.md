@@ -90,7 +90,11 @@ js/ui/formato.js           testi di orari e turni (PURO, testato)
 js/ui/vista.js             disegno: intestazione, giorno, settimana, riepilogo, benvenuto
 js/ui/finestre.js          finestre dal basso (<dialog>), scelta orario, messaggi, attesa
 js/ui/elementi.js          crea(tag, attributi, ...figli): mai innerHTML
-js/condivisione/           (fase 5) immagine WhatsApp e backup
+js/ui/impostazioni-backup.js  backup (condividi/scarica), ripristino, cancella tutto
+js/condivisione/backup.js  file di backup: nome, lettura+migrazione, riassunto, promemoria (PURO)
+js/condivisione/tabella-turni.js  dati della tabella per l'immagine (PURO, senza esigenze private)
+js/condivisione/immagine.js  disegno PNG su canvas (1080px di larghezza)
+js/condivisione/condividi.js  Web Share API con file, altrimenti download
 prove/storage.html         pagina di prova del salvataggio (sviluppo)
 strumenti/server.js        server di sviluppo senza dipendenze
 strumenti/prova-motore.js  genera una settimana dei dati di esempio e la stampa
@@ -110,7 +114,7 @@ docs/                      guide (fasi 6–7)
 2. ✅ Motore di generazione + test per ogni vincolo
 3. ✅ Interfaccia (settimana/giorno, modifica, blocco, Annulla) + prima pubblicazione su GitHub Pages
 4. ✅ Impostazioni, procedura guidata settimanale e avvisi
-5. Immagine per WhatsApp, backup/ripristino, promemoria backup
+5. ✅ Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
 7. Guida per la responsabile
 
@@ -140,6 +144,18 @@ docs/                      guide (fasi 6–7)
   eliminazioni ridisegnano. I testi si salvano dopo 0,5 s di pausa e subito se l'app va in background.
 - Nomi delle classi CSS: sempre specifici (un nome condiviso ha già tagliato la barra in basso).
 - A dati vuoti: "Inizia" (negozio con 2 turni tipici → Impostazioni) oppure "Prova con dati di esempio".
+
+## Note su condivisione e backup
+- `navigator.share` funziona solo come risposta DIRETTA a un tocco (Safari è severo): il file va
+  preparato PRIMA (anteprima dell'immagine; backup preparato all'apertura della pagina) e
+  `condividiOScarica` chiamata dentro il gestore del clic.
+- Nell'immagine niente esigenze/note personali (finisce in un gruppo): solo turni e giorni speciali.
+  Gli orari non si accorciano mai: se non entrano vanno a capo dopo il trattino.
+- Ripristino e "Cancella tutto" svuotano la cronologia di Annulla ma offrono un Annulla proprio
+  (tengono da parte l'esportazione di prima). Il file di backup contiene già `meta.ultimoBackup`.
+- Promemoria backup dopo 7 giorni (`GIORNI_PROMEMORIA_BACKUP`); "Più tardi" vale fino alla riapertura.
+- Nei test nel browser: non usare un modulo importato prima di ricaricare la pagina (le sue Promise
+  di IndexedDB non si risolvono più).
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

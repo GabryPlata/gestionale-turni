@@ -17,6 +17,8 @@ import * as moduli from './moduli.js';
 import { stato, cronologia, annulla, aggiornaRecord, salvaRecord } from './stato.js';
 import { vai, indietro, tornaA } from './router.js';
 import { intestazioneSezione, aggiornaNegozio } from './impostazioni-comuni.js';
+import { paginaBackup } from './impostazioni-backup.js';
+import { giorniDallUltimoBackup } from '../condivisione/backup.js';
 import { paginaDipendenti, paginaDipendente } from './impostazioni-dipendenti.js';
 import {
   paginaOrari, paginaModelli, paginaCompetenze, paginaGiorniSpeciali,
@@ -33,6 +35,7 @@ export function paginaImpostazioni([sezione, id] = []) {
     'giorni-speciali': paginaGiorniSpeciali,
     'turni-scomodi': paginaTurniScomodi,
     regole: paginaRegole,
+    backup: paginaBackup,
   };
   const pagina = (pagine[sezione] ?? paginaMenu)();
   return {
@@ -63,6 +66,7 @@ function paginaMenu() {
     ['giorni-speciali', '📅', 'Giorni speciali', daOggi ? `${daOggi} in arrivo` : 'Festivi, vigilie, chiusure'],
     ['turni-scomodi', '⚖️', 'Turni scomodi', descriviScomodi(n.turniScomodi)],
     ['regole', '⏱️', 'Riposi e pause', `${c.riposoMinimoTraTurniOre} ore tra due turni, pausa oltre ${formattaOre(c.pausa.oltreOre * 60)} ore`],
+    ['backup', '💾', 'Backup dei dati', descriviUltimoBackup(stato.meta?.ultimoBackup)],
   ];
 
   return {
@@ -84,6 +88,14 @@ function paginaMenu() {
       crea('span', { class: 'avviso-freccia', 'aria-hidden': 'true' }, '›')))),
     ],
   };
+}
+
+function descriviUltimoBackup(ultimo) {
+  const giorni = giorniDallUltimoBackup(ultimo);
+  if (giorni === null) return 'Mai fatto';
+  if (giorni === 0) return 'Ultimo: oggi';
+  if (giorni === 1) return 'Ultimo: ieri';
+  return `Ultimo: ${giorni} giorni fa`;
 }
 
 function descriviScomodi(s) {

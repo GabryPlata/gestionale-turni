@@ -32,6 +32,11 @@ export function creaCronologia(massimo = 30) {
       return pila.at(-1) ?? null;
     },
 
+    /** Dimentica tutto (es. dopo un ripristino: le voci si riferirebbero a dati che non ci sono più). */
+    svuota() {
+      pila.length = 0;
+    },
+
     /** C'è qualcosa da annullare? */
     puoAnnullare() {
       return pila.length > 0;

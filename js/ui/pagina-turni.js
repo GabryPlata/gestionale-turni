@@ -15,11 +15,18 @@ import {
   disegnaIntestazione, disegnaGiorno, disegnaSettimana, disegnaRiepilogo, disegnaEsigenze,
   barraPulsanti, trovaDipendente,
 } from './vista.js';
-import { scegli, chiediOrario, mostraMessaggio, mostraAttesa, nascondiAttesa } from './finestre.js';
+import {
+  scegli, chiediOrario, mostraMessaggio, mostraAttesa, nascondiAttesa, mostraAnteprima,
+} from './finestre.js';
 import {
   stato, cronologia, ridisegna, caricaSettimanaMostrata, modificaTurni, annulla,
 } from './stato.js';
 import { vai } from './router.js';
+import { crea } from './elementi.js';
+import { tabellaTurni } from '../condivisione/tabella-turni.js';
+import { creaImmagineTurni } from '../condivisione/immagine.js';
+import { condividiOScarica, saCondividereFile } from '../condivisione/condividi.js';
+import { serveBackup, testoPromemoria } from '../condivisione/backup.js';
 
 /** Disegna la pagina: { intestazione, contenuto, barra }. */
 export function paginaTurni() {
@@ -27,7 +34,10 @@ export function paginaTurni() {
   return {
     intestazione: disegnaIntestazione(stato, azioni),
     contenuto: [
+      disegnaPromemoriaBackup(),
       stato.vista === 'giorno' ? disegnaGiorno(stato, azioni) : disegnaSettimana(stato, azioni),
+      vuota ? null : crea('button', { class: 'pulsante whatsapp largo', onclick: inviaSuWhatsApp },
+        '📤 Invia i turni su WhatsApp'),
       disegnaRiepilogo(stato, azioni),
       disegnaEsigenze(stato, azioni),
     ],
@@ -39,6 +49,59 @@ export function paginaTurni() {
         : { testo: 'Rigenera il resto', azione: () => generaTurni() },
     }),
   };
+}
+
+// ---------------------------------------------------------------- Promemoria del backup
+
+// "Più tardi" lo nasconde fino alla prossima apertura dell'app.
+let promemoriaRimandato = false;
+
+function disegnaPromemoriaBackup() {
+  const ultimoBackup = stato.meta?.ultimoBackup;
+  if (promemoriaRimandato || !serveBackup({ ultimoBackup, haDati: stato.dipendenti.length > 0 })) return null;
+  return crea('div', { class: 'promemoria' },
+    crea('p', {}, crea('strong', {}, '💾 Ricordati il backup. '), testoPromemoria(ultimoBackup),
+      ' Se il telefono si rompe, senza backup i dati si perdono.'),
+    crea('div', { class: 'promemoria-pulsanti' },
+      crea('button', { class: 'pulsante secondario', onclick: () => { promemoriaRimandato = true; ridisegna(); } }, 'Più tardi'),
+      crea('button', { class: 'pulsante principale', onclick: () => vai('impostazioni', 'backup') }, 'Fai il backup'),
+    ),
+  );
+}
+
+// ---------------------------------------------------------------- WhatsApp
+
+/** Prepara l'immagine della settimana, la mostra e, al tocco su "Invia", apre "Condividi". */
+async function inviaSuWhatsApp() {
+  const tabella = tabellaTurni({
+    settimana: stato.settimana,
+    dipendenti: stato.dipendenti,
+    turni: stato.turni,
+    negozio: stato.negozio,
+    giorniSpeciali: stato.giorniSpeciali,
+    sogliaSpezzato: stato.config.pausa.spezzatoOltreMinuti,
+  });
+  const { blob } = await creaImmagineTurni(tabella);
+  const file = new File([blob], `turni-${stato.settimana}.png`, { type: 'image/png' });
+  const url = URL.createObjectURL(blob);
+  const gravi = stato.verifica.avvisi.filter((a) => a.livello === 'grave').length;
+  const condivide = saCondividereFile();
+
+  try {
+    const esito = await mostraAnteprima({
+      titolo: 'Turni da inviare',
+      sottotitolo: gravi
+        ? `Attenzione: ${gravi === 1 ? "c'è ancora 1 cosa" : `ci sono ancora ${gravi} cose`} da controllare.`
+        : condivide ? 'Tocca «Invia» e poi scegli WhatsApp.' : "L'immagine verrà scaricata.",
+      url,
+      descrizione: tabella.titolo,
+      testoPulsante: condivide ? 'Invia…' : "Scarica l'immagine",
+      quandoTocchi: () => condividiOScarica(file, tabella.titolo),
+    });
+    if (esito === 'scaricato') mostraMessaggio('Immagine scaricata (cartella Download)');
+  } finally {
+    URL.revokeObjectURL(url);
+  }
 }
 
 // ---------------------------------------------------------------- Generazione

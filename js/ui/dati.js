@@ -4,18 +4,20 @@
  */
 
 import * as storage from '../storage/storage.js';
-import { ID_NEGOZIO, ID_PARAMETRI, nuovaSettimana, nuoviParametri } from '../modello/schema.js';
+import { ID_NEGOZIO, ID_PARAMETRI, ID_META, nuovaSettimana, nuoviParametri, nuovoMeta } from '../modello/schema.js';
 import { configEffettiva } from '../config/vincoli.js';
 import { aggiungiGiorni } from '../modello/tempo.js';
 
 /**
  * Impostazioni generali (cambiano solo dalle Impostazioni):
- *   { negozio, dipendenti, giorniSpeciali, eccezioni, parametri, config }
+ *   { negozio, dipendenti, giorniSpeciali, eccezioni, parametri, config, meta }
+ * meta = versione dei dati e data dell'ultimo backup.
  * parametri = personalizzazioni salvate; config = valori predefiniti + personalizzazioni.
  * negozio è null se l'app non è ancora stata configurata.
  */
 export async function caricaImpostazioni() {
-  const [negozio, parametri, dipendenti, giorniSpeciali, eccezioni] = await Promise.all([
+  const [meta, negozio, parametri, dipendenti, giorniSpeciali, eccezioni] = await Promise.all([
+    storage.carica('impostazioni', ID_META),
     storage.carica('impostazioni', ID_NEGOZIO),
     storage.carica('impostazioni', ID_PARAMETRI),
     storage.elenca('dipendenti'),
@@ -29,6 +31,7 @@ export async function caricaImpostazioni() {
     eccezioni,
     parametri: parametri ?? nuoviParametri(),
     config: configEffettiva(parametri ?? {}),
+    meta: meta ?? nuovoMeta(),
   };
 }
 

@@ -25,6 +25,7 @@ export const stato = {
   vista: 'giorno',       // 'giorno' | 'settimana'
   // Impostazioni (da caricaImpostazioni)
   negozio: null, dipendenti: [], giorniSpeciali: [], eccezioni: [], config: null,
+  meta: null, // versione dei dati e data dell'ultimo backup
   // Settimana mostrata
   turni: [], settimanePrecedenti: [],
   // Risultato di verifica(): avvisi e ore
