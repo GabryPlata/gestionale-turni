@@ -60,29 +60,49 @@ js/storage/storage.js      interfaccia di storage (unica usata dall'app)
 js/storage/indexeddb.js    backend IndexedDB (telefono)
 js/storage/memoria.js      backend in memoria (test)
 js/dati-esempio.js         dati INVENTATI per provare
-js/motore/                 (fase 2) generazione turni
+js/motore/motore.js        interfaccia pubblica: genera(input), verifica(input, turni)
+js/motore/contesto.js      dati → forma comoda (minuti, slot da 30', candidati filtrati)
+js/motore/valutazione.js   analisi di una soluzione e punteggio (pesi in config)
+js/motore/avvisi.js        avvisi in italiano (mezz'ore consecutive raggruppate)
+js/motore/greedy.js        base = settimana precedente, poi aggiunte greedy
+js/motore/ricerca-locale.js simulated annealing + rifinitura finale
+js/motore/casuale.js       generatore casuale con seme (risultati ripetibili)
 js/ui/                     (fase 3) interfaccia
 js/condivisione/           (fase 5) immagine WhatsApp e backup
 prove/storage.html         pagina di prova del salvataggio (sviluppo)
 strumenti/server.js        server di sviluppo senza dipendenze
-test/                      test Node (*.test.js)
+strumenti/prova-motore.js  genera una settimana dei dati di esempio e la stampa
+test/                      test Node (*.test.js); test/aiuti.js = negozi su misura
 docs/                      guide (fasi 6–7)
 ```
 
 ## Comandi utili
 - `npm test` — esegue tutti i test (`node --test`).
+- `npm run prova-motore [AAAA-MM-GG]` — genera una settimana di esempio e la stampa a tabella.
 - `npm run avvia` — server di sviluppo su http://localhost:8080 (stampa anche
   l'indirizzo per il telefono sulla stessa Wi-Fi). Via HTTP sul telefono non
   funzionano service worker e condivisione: per quelli si usa GitHub Pages.
 
 ## Stato delle fasi
 1. ✅ Struttura, Git, modello dati, storage, dati di esempio
-2. ⏳ Motore di generazione + test per ogni vincolo
+2. ✅ Motore di generazione + test per ogni vincolo
 3. Interfaccia (settimana/giorno, modifica, blocco, Annulla) + **prima pubblicazione su GitHub Pages**
 4. Procedura guidata settimanale e avvisi
 5. Immagine per WhatsApp, backup/ripristino, promemoria backup
 6. PWA completa (manifest, icone, service worker) + istruzioni per gli aggiornamenti
 7. Guida per la responsabile
+
+## Note sul motore
+- Soluzione = tabella dipendenti × 7 giorni (cella = turno o riposo): "un turno al giorno" è garantito
+  dalla struttura. Le regole del singolo turno sono garantite filtrando i candidati; quelle settimanali
+  (monte ore, 11h, giorno libero) sono penalità enormi (`pesi.vincoloPersonale`).
+- Gerarchia dei pesi: vincoli personali ≫ copertura ≫ ore sotto il monte ore ≫ preferenze.
+- Nei giorni con orario diverso, i modelli vengono sia accorciati sia spostati (es. 14–20 → 11–17).
+- Mosse della ricerca: cambia, migliore della cella, scambia (stesso giorno), sposta, scambia giorni,
+  scambio su due giorni (le ultime due mantengono le ore: fondamentali quando tutti sono al limite).
+- Taratura (25.000 iterazioni, T0 = 1500): ~0,4 s sul Mac, previsto 1–2 s sul telefono →
+  nell'interfaccia far girare il motore in un Web Worker con messaggio di attesa.
+- I turni bloccati non vengono mai toccati; quelli violanti restano e generano avvisi.
 
 ## Da chiedere alla responsabile (quando possibile)
 Modelli di turno reali, persone necessarie per fascia (normale/punta), chi ha quali

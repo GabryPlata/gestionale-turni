@@ -5,7 +5,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "avvia": "node strumenti/server.js"
+    "test": "node --test test/*.test.js",
+    "avvia": "node strumenti/server.js",
+    "prova-motore": "node strumenti/prova-motore.js"
   }
 }

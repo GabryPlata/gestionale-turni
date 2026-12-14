@@ -21,6 +21,9 @@ export const CONFIG_PREDEFINITA = {
     oltreOre: 6,
     // Durata minima della pausa obbligatoria.
     minimaMinuti: 30,
+    // Una pausa più lunga di così rende il turno "spezzato" (es. 9–13 / 16–20):
+    // il motore lo assegna solo a chi accetta i turni spezzati.
+    spezzatoOltreMinuti: 60,
   },
 
   // Ore consecutive di riposo minimo tra la fine di un turno e l'inizio del successivo
@@ -37,16 +40,23 @@ export const CONFIG_PREDEFINITA = {
   fineMattina: '14:00',
   inizioPomeriggio: '13:00',
 
-  // ------------------------------------------------------------ Preferenze
-  // Le preferenze non sono obbligatorie: ogni volta che non vengono rispettate,
-  // la soluzione prende una "penalità". Il motore cerca la soluzione con meno
-  // penalità. Più alto è il peso, più il motore si sforza di rispettarla.
-  // (I valori verranno tarati nella fase 2, con i test.)
+  // ------------------------------------------------------------ Pesi del punteggio
+  // Il motore dà un "costo" a ogni soluzione e cerca quella che costa meno.
+  // Ogni regola non rispettata aggiunge una penalità pari al suo peso.
+  // I pesi sono molto diversi tra loro di proposito: creano una gerarchia
+  // (prima le regole personali, poi la copertura, poi le ore, poi le preferenze).
   pesi: {
+    // --- Vincoli obbligatori: NON abbassare questi due valori.
+    vincoloPersonale: 100000,        // ore oltre il monte, riposo tra turni, giorno libero…
+                                     // (per ogni mezz'ora di sforamento)
+    copertura: 1000,                 // per ogni persona mancante in una mezz'ora
+                                     // (anche quando manca una competenza)
+    // --- Obiettivo: avvicinarsi al monte ore.
+    oreSottoIlMonteOre: 20,          // per ogni ora sotto il monte ore
+    // --- Preferenze.
     fasciaNonPreferita: 10,          // per ogni turno fuori dalla fascia preferita
-    turniScomodiSquilibrati: 5,      // per ogni turno scomodo oltre la media
-    cambioRispettoSettimanaPrima: 2, // per ogni turno diverso dalla settimana precedente
-    oreSottoIlMonteOre: 1,           // per ogni ora sotto il monte ore
+    turniScomodiSquilibrati: 5,      // per lo squilibrio dei turni scomodi (al quadrato)
+    cambioRispettoSettimanaPrima: 2, // per ogni giorno diverso dalla settimana precedente
   },
 
   // Quante settimane passate guardare per distribuire in modo equo i turni scomodi.
@@ -55,7 +65,12 @@ export const CONFIG_PREDEFINITA = {
   // ------------------------------------------------------------ Algoritmo
   ricerca: {
     // Quanti tentativi di miglioramento fa la ricerca locale.
-    iterazioni: 3000,
+    iterazioni: 25000,
+    // "Temperatura" del simulated annealing: all'inizio si accettano ogni tanto
+    // piccoli peggioramenti (per uscire da soluzioni "buone ma non ottime"),
+    // poi sempre meno. Valori nella stessa unità dei pesi qui sopra.
+    temperaturaIniziale: 1500,
+    temperaturaFinale: 0.5,
     // Seme del generatore casuale: con gli stessi dati, stesso risultato.
     seme: 1,
   },
