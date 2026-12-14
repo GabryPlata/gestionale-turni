@@ -1,0 +1,20 @@
+# File di sistema macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Dipendenze (non ne usiamo, ma per sicurezza)
+node_modules/
+
+# Log
+*.log
+npm-debug.log*
+
+# DATI REALI: non devono MAI finire nel repository pubblico.
+# I backup creati dall'app si chiamano "backup-turni-....json":
+# se ne salvi uno nella cartella del progetto, Git lo ignora.
+backup-*.json
+dati-reali/
+
+# Impostazioni locali dell'editor e di Claude Code
+.vscode/
+.claude/settings.local.json

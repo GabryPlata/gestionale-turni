@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova salvataggio — Turni negozio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; font-size: 17px; line-height: 1.4; }
+    h1 { font-size: 22px; }
+    .pulsanti { display: grid; gap: 10px; }
+    button { font-size: 18px; padding: 14px; border: 0; border-radius: 12px; background: #2563eb; color: #fff; }
+    button.pericolo { background: #dc2626; }
+    #stato { margin: 16px 0; padding: 12px; background: #f1f5f9; border-radius: 12px; }
+    pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; background: #0f172a;
+          color: #e2e8f0; padding: 12px; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Pagina di prova per gli sviluppatori: verifica che il salvataggio sul telefono funzioni. -->
+  <h1>Prova del salvataggio</h1>
+
+  <div class="pulsanti">
+    <button id="carica-esempio">1. Carica i dati di esempio</button>
+    <button id="aggiungi">2. Aggiungi un dipendente di prova</button>
+    <button id="mostra">3. Mostra tutti i dati</button>
+    <button id="persistenza">4. Chiedi il salvataggio persistente</button>
+    <button id="svuota" class="pericolo">Cancella tutti i dati</button>
+  </div>
+
+  <div id="stato">Caricamento…</div>
+  <pre id="dati"></pre>
+
+  <script type="module" src="storage.js"></script>
+</body>
+</html>

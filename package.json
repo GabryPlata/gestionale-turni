@@ -1,0 +1,11 @@
+{
+  "name": "gestionale-turni",
+  "version": "0.1.0",
+  "description": "Programmazione dei turni settimanali di un piccolo negozio (PWA offline)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "avvia": "node strumenti/server.js"
+  }
+}
