@@ -128,7 +128,6 @@ function disegnaCard(stato, turno, soglia, azioni) {
 
 /** Tabella: una riga per persona, una colonna per giorno. Tocca una cella per aprire il giorno. */
 export function disegnaSettimana(stato, azioni) {
-  const soglia = stato.config.pausa.spezzatoOltreMinuti;
   const info = GIORNI.map((g) => giornoEffettivo(stato.negozio, stato.giorniSpeciali, stato.settimana, g));
 
   // Persone attive + chi ha comunque un turno questa settimana.
@@ -152,9 +151,12 @@ export function disegnaSettimana(stato, azioni) {
         crea('button', {
           class: `cella${t ? ' piena' : ''}`,
           style: t ? { background: dip.colore } : null,
-          'aria-label': `${dip.nome}, ${NOMI_GIORNI[g]}: ${t ? turnoBreve(t, soglia) : 'riposo'}`,
+          'aria-label': `${dip.nome}, ${NOMI_GIORNI[g]}: ${t ? turnoBreve(t) : 'riposo'}`,
           onclick: () => (t ? azioni.apriTurno(t.id) : azioni.apriGiorno(g)),
-        }, t ? turnoBreve(t, soglia).split(' ').map((pezzo) => crea('span', {}, pezzo)) : '·',
+        },
+        // Un pezzo per riga (lo stacco della pausa si vede subito). Dopo il trattino c'è uno
+        // spazio invisibile: se "9–12:30" non entra nella cella va a capo lì, invece di uscire.
+        t ? turnoBreve(t).split(' ').map((pezzo) => crea('span', { class: 'cella-pezzo' }, pezzo.replace('–', '–\u200B'))) : '·',
         t?.bloccato ? crea('span', { class: 'cella-blocco' }, '🔒') : null));
     }),
   ));

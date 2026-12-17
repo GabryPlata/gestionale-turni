@@ -478,3 +478,7 @@ a.pulsante { display: flex; align-items: center; justify-content: center; text-d
 .domande dd { margin-left: 0; }
 .torna { margin-top: 10px; }
 .testata h1.pagina-titolo { font-size: 24px; }
+
+/* Tabella della settimana: ogni pezzo di turno su una riga, separati da una linea sottile */
+.cella-pezzo { display: block; max-width: 100%; }
+.cella-pezzo + .cella-pezzo { border-top: 1px solid rgb(255 255 255 / 0.55); margin-top: 2px; padding-top: 2px; }

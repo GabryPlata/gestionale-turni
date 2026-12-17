@@ -20,7 +20,7 @@ import { turnoBreve } from '../ui/formato.js';
  *   note:   ["Giovedì 24: aperto 08:00–17:00 · Vigilia di Natale", "Venerdì 25: chiuso · Natale"]
  * }
  */
-export function tabellaTurni({ settimana, dipendenti, turni, negozio, giorniSpeciali, sogliaSpezzato = 60 }) {
+export function tabellaTurni({ settimana, dipendenti, turni, negozio, giorniSpeciali }) {
   const info = [0, 1, 2, 3, 4, 5, 6].map((g) => giornoEffettivo(negozio, giorniSpeciali, settimana, g));
 
   // Persone attive, più chi ha comunque un turno questa settimana.
@@ -31,7 +31,7 @@ export function tabellaTurni({ settimana, dipendenti, turni, negozio, giorniSpec
     colore: d.colore,
     celle: info.map((_, g) => {
       const t = turni.find((x) => x.dipendenteId === d.id && x.giorno === g);
-      return t ? { testi: turnoBreve(t, sogliaSpezzato).split(' ') } : null;
+      return t ? { testi: turnoBreve(t).split(' ') } : null;
     }),
   }));
 

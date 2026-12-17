@@ -251,6 +251,15 @@ function calcolaCandidati(ctx, dip, g) {
   };
 
   for (const modello of ctx.modelli) {
+    // I turni SPEZZATI si usano solo esattamente come li ha definiti la responsabile:
+    // accorciarli o spostarli creerebbe spezzati "inventati" (es. 8–12 / 16–17).
+    // Se in un giorno con orario diverso non entrano, quel giorno non si usano.
+    const spezzato = modello.pausaInizio && modello.pausaMinuti > ctx.config.pausa.spezzatoOltreMinuti;
+    if (spezzato) {
+      const base = adattaModello(modello, giorno);
+      if (base && base.modelloId === modello.id) aggiungi(base); // solo se non è stato toccato
+      continue;
+    }
     aggiungi(adattaModello(modello, giorno));
     const spostato = modelloSpostato(modello, giorno);
     if (spostato) {

@@ -135,6 +135,8 @@ docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore
   (monte ore, 11h, giorno libero) sono penalità enormi (`pesi.vincoloPersonale`).
 - Gerarchia dei pesi: vincoli personali ≫ copertura ≫ ore sotto il monte ore ≫ preferenze.
 - Nei giorni con orario diverso, i modelli vengono sia accorciati sia spostati (es. 14–20 → 11–17).
+  ECCEZIONE: i turni spezzati (pausa > `spezzatoOltreMinuti`) si usano solo esattamente come definiti;
+  se non entrano nell'orario del giorno, quel giorno non si usano (niente spezzati "inventati").
 - Mosse della ricerca: cambia, migliore della cella, scambia (stesso giorno), sposta, scambia giorni,
   scambio su due giorni (le ultime due mantengono le ore: fondamentali quando tutti sono al limite).
 - Taratura (25.000 iterazioni, T0 = 1500): ~0,4 s sul Mac, previsto 1–2 s sul telefono →
@@ -145,6 +147,8 @@ docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore
 - Ad ogni modifica: registra in cronologia → salva → `verifica()` → ridisegna tutto (DOM piccolo).
 - Un turno aggiunto/modificato a mano diventa **bloccato** (Rigenera non lo tocca); si sblocca dal menu.
 - Cambia persona: se l'altra lavora già quel giorno, i due turni si scambiano.
+- Tabella della settimana e immagine: un turno con pausa (qualsiasi durata) si mostra in due pezzi,
+  uno per riga ("8–13" / "14–20"); dopo il trattino c'è uno spazio invisibile per andare a capo.
 - A settimana vuota gli avvisi non si mostrano (sarebbero solo "manca 1 persona" ovunque).
 - Pagine = funzioni che restituiscono `{ intestazione, contenuto, barra }`; app.js le sceglie dall'indirizzo.
 - Le pagine modificano i dati SOLO tramite stato.js: `modificaTurni`, `salvaRecord`, `aggiornaRecord`

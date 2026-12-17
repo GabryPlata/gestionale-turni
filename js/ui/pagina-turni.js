@@ -79,7 +79,6 @@ async function inviaSuWhatsApp() {
     turni: stato.turni,
     negozio: stato.negozio,
     giorniSpeciali: stato.giorniSpeciali,
-    sogliaSpezzato: stato.config.pausa.spezzatoOltreMinuti,
   });
   const { blob } = await creaImmagineTurni(tabella);
   const file = new File([blob], `turni-${stato.settimana}.png`, { type: 'image/png' });

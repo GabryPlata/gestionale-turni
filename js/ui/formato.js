@@ -53,9 +53,14 @@ export function descriviTurno(turno, sogliaSpezzatoMinuti = 60) {
   };
 }
 
-/** Testo corto per la tabella della settimana: "8–13" oppure "8–12 16–20" (spezzato). */
-export function turnoBreve(turno, sogliaSpezzatoMinuti = 60) {
-  if (haPausa(turno) && turno.pausaMinuti > sogliaSpezzatoMinuti) {
+/**
+ * Testo corto per la tabella della settimana e l'immagine di WhatsApp.
+ * Se il turno ha una pausa si vede lo stacco, con i due pezzi separati da uno spazio:
+ *   "8–13"   oppure   "8–13 14–20"   oppure   "9–12:30 13–16"
+ * (chi disegna va a capo sullo spazio: un pezzo per riga).
+ */
+export function turnoBreve(turno) {
+  if (haPausa(turno)) {
     return `${intervalloBreve(turno.inizio, turno.pausaInizio)} ${intervalloBreve(finePausa(turno), turno.fine)}`;
   }
   return intervalloBreve(turno.inizio, turno.fine);

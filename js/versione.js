@@ -5,4 +5,4 @@
  * Per pubblicare un aggiornamento usa `npm run nuova-versione`, che le
  * aumenta entrambe (vedi docs/PUBBLICAZIONE.md).
  */
-export const VERSIONE_APP = '1.1.0';
+export const VERSIONE_APP = '1.1.1';

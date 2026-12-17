@@ -284,6 +284,22 @@ describe('giorni speciali del negozio', () => {
     for (const t of r.turni) assert.ok(t.fine <= '17:00');
     assert.deepEqual(r.avvisi.filter((a) => a.tipo === 'copertura'), []);
   });
+
+  test('i turni spezzati non vengono mai accorciati né spostati', () => {
+    const SPEZZATO = { id: 'sp', nome: 'Spezzato', inizio: '08:00', fine: '20:00', pausaInizio: '12:00', pausaMinuti: 240 };
+    const r = genera(input({
+      // Mercoledì (2) orario normale, giovedì (3) chiude alle 17.
+      negozio: negozio({ giorni: [2, 3], modelli: [SPEZZATO] }),
+      dipendenti: [dipendente({ accettaTurnoSpezzato: true })],
+      giorniSpeciali: [{ id: 's', data: '2026-12-17', chiuso: false, apertura: '08:00',
+        chiusura: '17:00', fabbisogno: null }],
+    }));
+    // Mercoledì lo spezzato si usa così com'è…
+    const mercoledi = r.turni.find((t) => t.giorno === 2);
+    assert.deepEqual([mercoledi.inizio, mercoledi.pausaInizio, mercoledi.fine], ['08:00', '12:00', '20:00']);
+    // …giovedì non entra nell'orario: nessuno spezzato "inventato" (es. 8–12 / 16–17).
+    assert.ok(r.turni.every((t) => t.giorno !== 3));
+  });
 });
 
 describe('robustezza', () => {
