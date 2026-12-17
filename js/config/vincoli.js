@@ -21,9 +21,10 @@ export const CONFIG_PREDEFINITA = {
     oltreOre: 6,
     // Durata minima della pausa obbligatoria.
     minimaMinuti: 30,
-    // Una pausa più lunga di così rende il turno "spezzato" (es. 9–13 / 16–20):
-    // il motore lo assegna solo a chi accetta i turni spezzati.
-    spezzatoOltreMinuti: 60,
+    // Una pausa di ALMENO questi minuti rende il turno "spezzato" (es. 8–13 / 14–20,
+    // oppure 9–13 / 16–20): il motore lo assegna solo a chi accetta i turni spezzati.
+    // Le pause più brevi (es. 30 minuti) sono normali pause pranzo.
+    spezzatoDaMinuti: 60,
   },
 
   // Ore consecutive di riposo minimo tra la fine di un turno e l'inizio del successivo

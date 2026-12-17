@@ -135,7 +135,7 @@ docs/PUBBLICAZIONE.md      come pubblicare un aggiornamento (per lo sviluppatore
   (monte ore, 11h, giorno libero) sono penalità enormi (`pesi.vincoloPersonale`).
 - Gerarchia dei pesi: vincoli personali ≫ copertura ≫ ore sotto il monte ore ≫ preferenze.
 - Nei giorni con orario diverso, i modelli vengono sia accorciati sia spostati (es. 14–20 → 11–17).
-  ECCEZIONE: i turni spezzati (pausa > `spezzatoOltreMinuti`) si usano solo esattamente come definiti;
+  ECCEZIONE: i turni spezzati (pausa ≥ `spezzatoDaMinuti`, cioè da 1 ora in su) si usano solo esattamente come definiti;
   se non entrano nell'orario del giorno, quel giorno non si usano (niente spezzati "inventati").
 - Mosse della ricerca: cambia, migliore della cella, scambia (stesso giorno), sposta, scambia giorni,
   scambio su due giorni (le ultime due mantengono le ore: fondamentali quando tutti sono al limite).

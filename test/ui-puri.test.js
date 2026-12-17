@@ -36,6 +36,9 @@ test('descrizione di un turno senza pausa, con pausa breve e spezzato', () => {
   assert.deepEqual(descriviTurno(spezzato),
     { orario: '08:00 – 12:00 e 16:00 – 20:00', pausa: 'Turno spezzato', ore: '8 ore' });
   assert.equal(turnoBreve(spezzato), '8–12 16–20');
+  // Con un'ora di pausa la card lo chiama già «Turno spezzato».
+  assert.equal(descriviTurno(nuovoTurno({ inizio: '08:00', fine: '20:00', pausaInizio: '13:00', pausaMinuti: 60 })).pausa,
+    'Turno spezzato');
   // Lo stacco si vede per qualsiasi pausa, anche breve.
   assert.equal(turnoBreve(nuovoTurno({ inizio: '08:00', fine: '20:00', pausaInizio: '13:00', pausaMinuti: 60 })), '8–13 14–20');
   assert.equal(turnoBreve(nuovoTurno({ inizio: '09:00', fine: '16:00', pausaInizio: '12:30', pausaMinuti: 30 })), '9–12:30 13–16');

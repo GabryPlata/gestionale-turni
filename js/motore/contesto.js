@@ -158,7 +158,7 @@ function problemiTurno(ctx, dip, giorno, t) {
   if (durata > config.pausa.oltreOre * 60 && t.pMin < config.pausa.minimaMinuti) {
     problemi.push({ tipo: 'senza-pausa', minuti: durata });
   }
-  if (t.pMin > config.pausa.spezzatoOltreMinuti && !dip.accettaSpezzato) {
+  if (t.pMin >= config.pausa.spezzatoDaMinuti && !dip.accettaSpezzato) {
     problemi.push({ tipo: 'spezzato' });
   }
   return problemi;
@@ -254,7 +254,7 @@ function calcolaCandidati(ctx, dip, g) {
     // I turni SPEZZATI si usano solo esattamente come li ha definiti la responsabile:
     // accorciarli o spostarli creerebbe spezzati "inventati" (es. 8–12 / 16–17).
     // Se in un giorno con orario diverso non entrano, quel giorno non si usano.
-    const spezzato = modello.pausaInizio && modello.pausaMinuti > ctx.config.pausa.spezzatoOltreMinuti;
+    const spezzato = modello.pausaInizio && modello.pausaMinuti >= ctx.config.pausa.spezzatoDaMinuti;
     if (spezzato) {
       const base = adattaModello(modello, giorno);
       if (base && base.modelloId === modello.id) aggiungi(base); // solo se non è stato toccato

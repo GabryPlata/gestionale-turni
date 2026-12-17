@@ -102,6 +102,33 @@ describe('pausa oltre le 6 ore', () => {
   });
 });
 
+describe('turni spezzati', () => {
+  // Pausa di UN'ORA: per questo negozio è già un turno spezzato (spezzatoDaMinuti: 60).
+  const conUnOra = { id: 'u', nome: 'Con un\'ora', inizio: '08:00', fine: '15:00', pausaInizio: '11:00', pausaMinuti: 60 };
+
+  test('con un\'ora di pausa il turno va solo a chi accetta gli spezzati', () => {
+    const no = dipendente();
+    const si = dipendente({ accettaTurnoSpezzato: true });
+    const r = genera(input({ negozio: negozio({ giorni: [0, 1, 2], modelli: [conUnOra] }), dipendenti: [no, si] }));
+    assert.equal(turniDi(r, no.id).length, 0);
+    assert.ok(turniDi(r, si.id).length > 0);
+  });
+
+  test('avviso se lo si dà a mano a chi non accetta gli spezzati', () => {
+    const d = dipendente({ nome: 'Elena' });
+    const r = verifica(input({ dipendenti: [d] }),
+      [turno(d.id, 0, '08:00', '15:00', { pausaInizio: '11:00', pausaMinuti: 60 })]);
+    assert.ok(testiAvvisi(r).some((t) => t.startsWith('Elena: turno spezzato lunedì')));
+  });
+
+  test('una pausa di 30 minuti non rende il turno spezzato', () => {
+    const d = dipendente();
+    const pranzo = { id: 'p', nome: 'Pranzo', inizio: '08:00', fine: '14:30', pausaInizio: '12:00', pausaMinuti: 30 };
+    const r = genera(input({ negozio: negozio({ giorni: [0], modelli: [pranzo] }), dipendenti: [d] }));
+    assert.equal(r.turni.length, 1);
+  });
+});
+
 describe('riposo tra un turno e il successivo', () => {
   // Con 13 ore di riposo minimo, "Pomeriggio" (fine 20) seguito da "Mattina" (inizio 8) = 12 ore: vietato.
   const parametri = { riposoMinimoTraTurniOre: 13 };

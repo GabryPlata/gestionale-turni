@@ -87,7 +87,7 @@ export function disegnaGiorno(stato, azioni) {
   const g = stato.giorno;
   const info = giornoEffettivo(stato.negozio, stato.giorniSpeciali, stato.settimana, g);
   const turni = stato.turni.filter((t) => t.giorno === g);
-  const soglia = stato.config.pausa.spezzatoOltreMinuti;
+  const soglia = stato.config.pausa.spezzatoDaMinuti;
 
   let orari = `Aperto ${info.apertura}–${info.chiusura}`;
   if (!info.aperto) orari = 'Negozio chiuso';

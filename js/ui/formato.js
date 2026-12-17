@@ -39,7 +39,7 @@ export function descriviTurno(turno, sogliaSpezzatoMinuti = 60) {
     return { orario: `${turno.inizio} – ${turno.fine}`, pausa: '', ore: testoOre };
   }
   const fine = finePausa(turno);
-  if (turno.pausaMinuti > sogliaSpezzatoMinuti) {
+  if (turno.pausaMinuti >= sogliaSpezzatoMinuti) {
     return {
       orario: `${turno.inizio} – ${turno.pausaInizio} e ${fine} – ${turno.fine}`,
       pausa: 'Turno spezzato',

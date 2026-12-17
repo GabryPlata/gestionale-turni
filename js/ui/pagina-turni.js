@@ -198,7 +198,7 @@ const azioni = {
     const turno = stato.turni.find((t) => t.id === id);
     if (!turno) return;
     const dip = trovaDipendente(stato, turno.dipendenteId);
-    const testi = descriviTurno(turno, stato.config.pausa.spezzatoOltreMinuti);
+    const testi = descriviTurno(turno, stato.config.pausa.spezzatoDaMinuti);
 
     const scelta = await scegli({
       titolo: `${dip.nome} · ${titoloGiorno(turno.giorno)}`,
