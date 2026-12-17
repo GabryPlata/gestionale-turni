@@ -8,7 +8,7 @@
  */
 
 import { crea, sostituisci } from './elementi.js';
-import { orariSelezionabili, descriviModello, durataInParole } from './formato.js';
+import { orariSelezionabili, descriviModello, durataInParole, durateDaMostrare } from './formato.js';
 import { controllaOrario, orarioDaModello } from './modifiche.js';
 import * as moduli from './moduli.js';
 import { TIPI_ECCEZIONE } from '../modello/schema.js';
@@ -91,8 +91,6 @@ export async function conferma({ titolo, testo, pulsante = 'Conferma', pericolo 
 
 // ---------------------------------------------------------------- Scelta dell'orario
 
-const DURATE_PAUSA = [30, 60, 90, 120, 180, 240];
-
 function selezione(valori, scelto, testoDi = (v) => v) {
   return crea('select', { class: 'campo' },
     valori.map((v) => crea('option', { value: String(v), selected: String(v) === String(scelto) }, testoDi(v))));
@@ -110,7 +108,7 @@ export function chiediOrario({ titolo, sottotitolo, modelli, iniziale }) {
     const fine = selezione(orari, iniziale.fine);
     const conPausa = crea('input', { type: 'checkbox', class: 'spunta', checked: Boolean(iniziale.pausaInizio) });
     const pausaInizio = selezione(orari, iniziale.pausaInizio ?? '12:00');
-    const pausaMinuti = selezione(DURATE_PAUSA, iniziale.pausaMinuti || 30, durataInParole);
+    const pausaMinuti = selezione(durateDaMostrare(iniziale.pausaMinuti), iniziale.pausaMinuti || 60, durataInParole);
     const errore = crea('p', { class: 'errore', role: 'alert' });
 
     const campiPausa = crea('div', { class: 'campi-pausa', hidden: !conPausa.checked },

@@ -94,7 +94,7 @@ export function nuovoId(prefisso = 'id') {
  * - giorniNonDisponibili: giorni fissi (0 = lunedì … 6 = domenica)
  * - preferenzaFascia: 'indifferente' | 'mattina' | 'pomeriggio'
  * - accettaTurnoSpezzato: se può fare turni con una pausa lunga in mezzo
- * - pausaPreferitaMinuti: durata della pausa preferita quando serve
+ * - pausaPreferitaMinuti: non più usato (le pause le decidono i turni tipici); resta per compatibilità
  * - competenze: id delle competenze (vedi negozio.competenze)
  * - attivo: se false, il dipendente non compare nella programmazione
  */

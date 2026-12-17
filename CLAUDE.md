@@ -39,6 +39,8 @@ Lo sviluppatore (Gabriele, studente di ingegneria) prova da **iPhone** (Safari) 
 - Orari come stringhe "HH:MM"; i calcoli usano i minuti dalla mezzanotte.
 - **Un solo turno al giorno per persona**; il turno spezzato è un turno con una pausa
   dentro (`pausaInizio` + `pausaMinuti`). Durata min/max del dipendente = ore lavorate.
+- In questo negozio le pause durano **sempre almeno un'ora** (niente pause da 30'): ogni turno con
+  pausa è spezzato (`spezzatoDaMinuti: 60`). I menu offrono solo `DURATE_PAUSA` (60–240').
 - **Modelli di turno** (es. Mattina 8–13, Pomeriggio 14–20) nelle impostazioni del
   negozio: il motore sceglie tra quelli; in modifica manuale c'è anche l'orario personalizzato.
 - **Competenze** (elenco modificabile, es. Cassa, Apertura/Chiusura) assegnate ai

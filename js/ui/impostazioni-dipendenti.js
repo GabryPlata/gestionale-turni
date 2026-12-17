@@ -6,7 +6,7 @@
 
 import { crea } from './elementi.js';
 import { nuovoDipendente, COLORI_DIPENDENTI, PREFERENZE_FASCIA } from '../modello/schema.js';
-import { durataInParole, giorniInParole } from './formato.js';
+import { giorniInParole } from './formato.js';
 import * as moduli from './moduli.js';
 import { conferma, mostraMessaggio } from './finestre.js';
 import { stato, salvaRecord, aggiornaRecord, annulla } from './stato.js';
@@ -122,11 +122,6 @@ export function paginaDipendente(id) {
           aiuto: 'Es. 8–12 e 16–20 nello stesso giorno',
           alCambio: (v) => salva('spezzato', (x) => { x.accettaTurnoSpezzato = v; }),
         }),
-        moduli.campo('Pausa preferita, quando serve', moduli.selezione({
-          valore: d.pausaPreferitaMinuti,
-          opzioni: [30, 45, 60, 90, 120].map((m) => ({ valore: m, testo: durataInParole(m) })),
-          alCambio: (v) => salva('pausa', (x) => { x.pausaPreferitaMinuti = v; }),
-        })),
       ),
 
       moduli.riquadro('Competenze',

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 
 import {
   orarioBreve, intervalloBreve, descriviTurno, turnoBreve, descriviModello,
-  orariSelezionabili, durataInParole,
+  orariSelezionabili, durataInParole, durateDaMostrare,
 } from '../js/ui/formato.js';
 import {
   aggiungiTurno, cambiaOrario, cambiaPersona, eliminaTurno, invertiBlocco,
@@ -158,4 +158,10 @@ test('cronologia: svuota dimentica tutto', () => {
   c.svuota();
   assert.equal(c.puoAnnullare(), false);
   assert.equal(c.annulla(), null);
+});
+
+test('durate della pausa: da un\'ora in su, più il valore già salvato', () => {
+  assert.equal(durateDaMostrare(60)[0], 60);
+  assert.ok(!durateDaMostrare(60).includes(30));
+  assert.deepEqual(durateDaMostrare(30).slice(0, 2), [30, 60]); // turno vecchio: il suo valore resta
 });

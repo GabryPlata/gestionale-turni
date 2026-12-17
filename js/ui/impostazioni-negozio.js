@@ -9,7 +9,7 @@
 import { crea } from './elementi.js';
 import { NOMI_GIORNI, oggi, etichettaData } from '../modello/tempo.js';
 import { nuovoId, nuovoGiornoSpeciale, QUANDO_REGOLA } from '../modello/schema.js';
-import { durataInParole, turnoBreve } from './formato.js';
+import { durataInParole, turnoBreve, durateDaMostrare } from './formato.js';
 import * as moduli from './moduli.js';
 import { scegli, conferma } from './finestre.js';
 import { stato, salvaRecord, aggiornaRecord } from './stato.js';
@@ -149,15 +149,16 @@ function disegnaModello(m) {
     moduli.interruttore({
       valore: Boolean(m.pausaInizio), testo: 'Con una pausa in mezzo',
       alCambio: (v) => salva((x) => {
+        // Pausa proposta: un'ora (le pause del negozio durano sempre almeno un'ora).
         x.pausaInizio = v ? '12:00' : null;
-        x.pausaMinuti = v ? 30 : 0;
+        x.pausaMinuti = v ? 60 : 0;
       }, null, true),
     }),
     m.pausaInizio ? crea('div', { class: 'riga-campi' },
       moduli.campo('La pausa inizia alle', moduli.ora({ valore: m.pausaInizio, alCambio: (v) => salva((x) => { x.pausaInizio = v; }, 'pausa', true) })),
       moduli.campo('e dura', moduli.selezione({
         valore: m.pausaMinuti,
-        opzioni: [30, 60, 90, 120, 180, 240].map((v) => ({ valore: v, testo: durataInParole(v) })),
+        opzioni: durateDaMostrare(m.pausaMinuti).map((v) => ({ valore: v, testo: durataInParole(v) })),
         alCambio: (v) => salva((x) => { x.pausaMinuti = v; }, 'durata', true),
       })),
     ) : null,

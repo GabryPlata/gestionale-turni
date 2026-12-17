@@ -122,3 +122,21 @@ export function descriviEccezione(e) {
   }
   return e.nota ? `${testo} · ${e.nota}` : testo;
 }
+
+// ---------------------------------------------------------------- Durate delle pause
+
+/**
+ * Durate della pausa tra cui scegliere (minuti). Nel negozio le pause durano
+ * sempre almeno un'ora (= turno spezzato), quindi niente 30 o 45 minuti.
+ */
+export const DURATE_PAUSA = [60, 90, 120, 150, 180, 210, 240];
+
+/**
+ * Le durate da mostrare in un menu: quelle standard più, se diverso, il valore
+ * già salvato (così un turno vecchio con 30 minuti non cambia di nascosto).
+ */
+export function durateDaMostrare(valoreAttuale) {
+  const elenco = new Set(DURATE_PAUSA);
+  if (valoreAttuale > 0) elenco.add(valoreAttuale);
+  return [...elenco].sort((a, b) => a - b);
+}
